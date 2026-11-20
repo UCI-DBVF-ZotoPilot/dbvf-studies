@@ -1,17 +1,47 @@
 # LED constellation vs AprilTag for nadir payload pose (OV9281, 3-12 m, daylight)
 
-Synthetic-first study, 2026-11-18; extended 2026-11-19 for an unfiltered camera (Section 11). Everything here comes from a physically based simulation (radiometry,
+Synthetic-first study, 2026-11-18; extended 2026-11-19 for an unfiltered camera (Section 11) and for
+passive, unpowered payloads (Section 12). Everything here comes from a physically based simulation (radiometry,
 optics, sensor noise, MJPEG, camera sway, real background plates). No flight or bench data yet.
 All code is in this folder; every number can be regenerated (see "Reproduce" at the end).
 
 ## 1. Answer first (updated 2026-11-19: the camera stays unfiltered)
+
+### All options side by side (added 2026-11-19, Section 12: passive payloads)
+
+Smart, battery-powered payloads may not be allowed next year. Section 12 adds three options that
+need no power on the payload. One table, unfiltered camera, 30x30 cm area unless stated:
+
+| | Active LEDs (Section 11) | Retro tape + drone light (12.1) | CAD tag in the end face (12.2) | CAD model, no marker (12.3) |
+|---|---|---|---|---|
+| Power on the payload | yes (≥ 50 mW/sr x5) | **none** | **none** | **none** |
+| On the drone | nothing extra | ~10 W optical light in ±30° (12.5 W electrical blinking; ~0.25 W if strobed) | nothing extra | nothing extra |
+| Detection ≥ 95% up to | 12 m (and beyond) | **12 m** (diamond grade, 4 cm patches) | **~9 m with a 30 cm face**, ~6 m with 20 cm, ~12 m with 40 cm | not a detector (needs a cue) |
+| Identity | blink code (0.48 s word) | **layout geometry: ≥ 540-2500 IDs**, from the first pose | 587 tag IDs, or one tag + a ring code (128 IDs) | **none** (identical payloads look alike) |
+| Yaw p95 | 1.2-1.5° (≤ 0.23° PnP at 1-3 m) | 1.0-1.7° | **~1° at 1-12 m** (0.02-0.1° PnP close up) | 2.5-8° upright; flips unless a ≥ 6 cm asymmetric feature; ambiguous beyond ~6 m |
+| Lateral p95, vision only | 0.2-0.3 cm | 0.1-0.7 cm | 0.07-0.3 cm | not measured |
+| Hard failure | 5 mW/sr and below; dense glints without gating | **sun within ~10° of the anti-solar point** (high sun); weak tape grades | **sun glint on a glossy tag**; wrapped on a curve; relief-only contrast | symmetry; small features at altitude |
+| False constellations | 0-1 in 2880 frames | 0 in 2160 frames; strays switching with the light rejected by geometry | 0 wrong IDs in 4800 | n/a |
+
+**Passive recommendation.**
+- **Retroreflective tape is confirmed as the way to go for acquisition and pose at altitude,** but
+  not as the whole answer. Use diamond-grade tape, 4 cm patches at the 5-point layout, and a
+  ~10 W 850 nm light on the drone in a beam covering the field. Gate ON−OFF on the light's known
+  phase, and meter exposure on the tape.
+- **Add an AprilTag moulded or inlaid in the payload's end face,** two-tone (not relief), as large
+  as the face allows. It carries identity and gives a reliable ~1° yaw, and it covers the sun
+  directions where the tape goes blind.
+- **Yaw is reliable without LEDs only through the tag** (or the tape's geometry, 1-1.7° p95).
+  Markerless fitting misses ±2° on upright payloads, and flips on symmetric ones.
+
+### If the payload may carry power (Section 11)
 
 **Decision taken since the first version:** no optical filter on the camera for now, because it must
 also serve general-purpose vision (payload edges, ground symbols, tags). A filter may come later. The
 original answer, which assumed a 940 nm bandpass, is kept below as Section 1b. Section 11 has the
 new work behind this update.
 
-**Recommendation: an unfiltered red LED constellation with a blink-code ID and per-candidate code
+**Recommendation, powered payload: an unfiltered red LED constellation with a blink-code ID and per-candidate code
 gating (K = 3), plus a 20 cm tag36h11 printed in the centre of the same lid for the final approach.**
 
 - **LEDs:** five **660 nm deep-red LEDs, at least 50 mW/sr each** toward the camera (design the
@@ -150,6 +180,9 @@ answer at all in real daylight:
 
 If the payload cannot carry power or a blinking circuit, use **tag36h11, 30 cm or larger, with
 pupil-apriltags, hamming 0 only, exposure metered on the tag, a matte laminate and a sharp lens**.
+**Superseded in part (Section 12):** for an unpowered payload, diamond-grade retroreflective tape lit
+by a ~10 W light on the drone reaches 12 m with 4 cm patches. A tag in the payload's end face keeps
+identity and ~1° yaw. Section 1 has the combined passive recommendation.
 Under those conditions it detected in 100% of trials on grass, concrete and asphalt at 9.1 m, and
 gives the best bearing of all. But it **fails outright** under a sun glint on the tag, with soft focus
 (σ ≥ 1.6 px) or with motion blur ≥ 6 px, and a 30 cm tag is near its resolution limit at 12 m
@@ -697,6 +730,12 @@ per frame.
 | `experiments/unfiltered.py` | (Section 11) 1.2 s sequences: gating K, wavelength, power, filter upgrade |
 | `experiments/hybrid.py` | (Section 11) final approach 1-3 m: LEDs, tag, hybrid lids |
 | `experiments/analyze_unfiltered.py` | (Section 11) figures 7-10 and results/tables_unfiltered.md |
+| `mc/retro.py` | (Section 12) retroreflection R_A model, illuminator radiometry, eye safety, layout codebook |
+| `mc/cylinder.py` | (Section 12) ray-cast renderer for a cylindrical payload with textures and features |
+| `experiments/retro.py` | (Section 12) retro tape sequences, stressors, codebook and stray-retroreflector study |
+| `experiments/cadtag.py` | (Section 12) tag in the payload's CAD: end face, wrapped, relief, ring-code ID |
+| `experiments/cadmodel.py` | (Section 12) markerless yaw by fitting the CAD model |
+| `experiments/analyze_passive.py` | (Section 12) figures 11-13 and results/tables_passive.md |
 
 ## 11. Update 2026-11-19: unfiltered camera
 
@@ -1047,4 +1086,349 @@ cd %USERPROFILE%\projects\dbvf_marker_compare
 .venv\Scripts\python -m experiments.unfiltered --seqs 8 --procs 6 --set filter  # ~8 min
 .venv\Scripts\python -m experiments.hybrid --trials 25 --procs 6                # ~6 min
 .venv\Scripts\python -m experiments.analyze_unfiltered                          # figs/fig7-10, results/tables_unfiltered.md
+```
+
+## 12. Update 2026-11-19 (2): passive payloads
+
+Battery-powered payloads may not be allowed next year. This section asks what works with **no
+power on the payload**, and whether yaw stays reliable without LEDs. The camera stays unfiltered.
+
+Three options:
+- **12.1** retroreflective tape lit by an illuminator on the drone;
+- **12.2** an AprilTag built into the payload's CAD;
+- **12.3** markerless model fitting.
+
+New code:
+- [mc/retro.py](mc/retro.py): R_A model, radiometry, eye safety, layout codebook;
+- [experiments/retro.py](experiments/retro.py);
+- [mc/cylinder.py](mc/cylinder.py): ray-cast cylinder renderer;
+- [experiments/cadtag.py](experiments/cadtag.py);
+- [experiments/cadmodel.py](experiments/cadmodel.py);
+- [experiments/analyze_passive.py](experiments/analyze_passive.py).
+
+All tables are in [results/tables_passive.md](results/tables_passive.md). CPU only. Crash and WHEA
+logs were checked first: none since the 2026-11-19 restart.
+
+**Answer to "is retroreflective tape the way to go?"** It is the strongest passive option above
+about 9 m, so it is *confirmed for acquisition and pose at altitude*, under conditions:
+- diamond-grade tape, patches of 4 cm or more;
+- about 10 W of optical light in a beam covering the field;
+- known-phase ON−OFF gating;
+- exposure metered on the tape.
+
+It is *refuted as a complete answer on its own*, for two reasons:
+- **It goes blind near the anti-sun point,** which happens when the sun is high (elevation above
+  roughly 70-75°).
+- **Its yaw (1-1.7° p95) leaves little margin against ±2°.**
+
+The passive design to build is **tape for altitude plus a tag in the end face for identity, yaw
+and the final approach**. Markerless fitting is not reliable enough for yaw beyond about 6 m.
+
+### 12.1 Retroreflective tape and a drone-mounted illuminator
+
+**How it works.**
+- **Return.** A retroreflector sends light back toward its source within a narrow cone. Its
+  coefficient R_A (cd per lux per m², ASTM D4956/E810) is the returned intensity per unit irradiance
+  per unit area. Candela per lux is 1/sr, so R_A is also the radiometric ratio, and a lit patch has
+  radiance `L = R_A · E`.
+- **Contrast.** The ground is Lambertian, `L = ρ E_sun / π`. The patch's signal relative to the
+  sunlit ground is therefore
+
+      r = π · R_A(α, β) · E_ill · QE(λ_ill) / ∫ ρ_ground E_sun QE dλ,     E_ill = I_ill / h²,
+      I_ill = P_optical / (2π (1 − cos θ_beam))
+
+- **Observation angle.** α is the angle between the light and the lens as seen from the patch:
+  `α = atan(offset / h)`. A ring 2 cm from the lens gives 0.13° at 9.1 m but 1.15° at 1 m.
+  Prismatic R_A falls about 25x between 0.1° and 1°.
+- **Entrance angle.** β is the tilt plus the off-axis angle. R_A falls to 0.45-0.7 at 30°.
+
+**R_A values are ASSUMED** (typical new white sheeting, consistent with the D4956 minimums), as is
+achromatic behaviour at 850 nm:
+
+| Grade | 0.1° | 0.2° | 0.5° | 1° | 2° | 5° |
+|---|---|---|---|---|---|---|
+| XI (diamond grade, prismatic) | 830 | 580 | 220 | 45 | 8 | 1 |
+| III/IV (high-intensity prismatic) | 500 | 360 | 150 | 25 | 5 | 1 |
+| I (engineering grade, glass bead) | 80 | 70 | 30 | 10 | 3 | 0.5 |
+
+Patch signal relative to sunlit grass while lit (850 nm, 2 cm ring offset). Multiply by 0.61 for
+concrete and 2.3 for asphalt; red light gives 1.56x and white 1.53x, from the sensor QE:
+
+| Grade, illuminator | 1 m | 3 m | 6 m | 9.1 m | 12 m |
+|---|---|---|---|---|---|
+| XI, 10 W in ±30° | 7.8 | 7.9 | 4.0 | **2.2** | 1.4 |
+| XI, 3 W in ±20° | 5.2 | 5.3 | 2.7 | 1.4 | 0.9 |
+| III/IV, 10 W in ±30° | 4.5 | 5.3 | 2.5 | 1.3 | 0.85 |
+| I, 10 W in ±30° | 1.9 | 1.0 | 0.5 | 0.2 | 0.14 |
+
+The rendered runs place the **detection threshold at about r ≈ 1-1.3** for 4 cm patches, set by
+grass texture and residual misregistration.
+
+**Renderer and detector.**
+- **Scene.** The five tape discs sit at the LED layout on the matte-black lid. Unlit, the tape is
+  diffuse white (ρ 0.35, ASSUMED). While lit, it adds r times the ground level. A new emissive
+  texture layer renders the discs at their true size, from a fraction of a pixel to 46 px at 1 m.
+- **Glints.** The 30 mixed glints of Section 11 are present, plus synchronised glints for the
+  water and stray-retroreflector stressors.
+- **Illuminator timing.** It blinks the 2-frame-slot code on its own clock, so no strobe is needed.
+- **Detection: known-phase gating.** It is a variant of Section 11's gating that only an
+  observer-driven light allows. The drone knows when its illuminator switched and in which
+  direction. Events are therefore accepted only at those frames and with that sign, and a track
+  must follow K = 3 consecutive switches.
+  - This removes the residual-misregistration events that a high-contrast white patch on a black
+    lid produces every frame. Blind gating could not reject them, because they reset the chains.
+  - In flight the switching can be phase-locked to the frame timestamps, so that the light changes
+    between exposures; the constant latency is calibrated once by correlation.
+- **Crescent test.** For tape the test uses a box sized to the patch (rule `change`), not the LEDs'
+  "dark when off" rule: tape stays white when unlit.
+- **Range check.** A pose must agree with the rangefinder: |t_z − h| < 20%.
+- **Exposure is metered on the tape** (its unlit level at 30% of full scale).
+
+**Results**, 6 sequences of 1.2 s per ground and cell, "detected" = after lock:
+
+![retro](figs/fig11_retro.png)
+
+| Configuration (diamond grade, 4 cm, 850 nm, ±30°, 10 W unless stated) | Detected (grass / concrete / asphalt) | Lateral p95 | Yaw p95 |
+|---|---|---|---|
+| 1 m | 0.99 (1.00 / 0.97 / 1.00) | 0.08 cm | 1.7° |
+| 3 m | 1.00 | 0.10 cm | 1.3° |
+| 6 m | 1.00 | 0.16 cm | 1.1° |
+| **9.1 m** | **0.99** (1.00 / 0.98 / 0.99) | 0.39 cm | 1.0° |
+| 12 m | 0.95 (1.00 / 0.88 / 0.98) | 0.69 cm | 1.1° |
+| 3 W, 9.1 / 12 m | **0.04 / 0.02** | | |
+| 20 W, 9.1 / 12 m | 0.97 / 0.94 | 0.24 / 0.37 cm | 1.1 / 0.8° |
+| 3 W in a ±20° beam, 9.1 m | 0.97 (the payload can leave a ±20° beam) | 0.60 cm | 0.7° |
+| Type III/IV, 9.1 / 12 m | 0.95 / **0.31** | 0.69 / 1.0 cm | 1.2° |
+| Type I (glass bead), 9.1 / 12 m | **0.00 / 0.00** | | |
+| 2 cm patches, 9.1 / 12 m | 0.98 / **0.10** (1.5 px wide at 12 m) | 0.39 / 0.71 cm | 1.0 / 1.3° |
+| red 630 nm / white illuminator, 9.1 m | 0.99 / 0.99 | 0.28 / 0.31 cm | 1.0 / 1.4° |
+| exposure metered on the ground, 9.1 m | 0.66 (asphalt **0.00**: the white tape clips unlit) | | |
+
+| Stressor at 9.1 m | Detected (grass / concrete / asphalt) | False constellations per empty frame |
+|---|---|---|
+| Sun 5° from the camera direction at the patch | **0.00** | 0 / 2160 frames |
+| Sun 15° from it | 0.86 (0.98 / 0.82 / 0.78) | 0 / 2160 |
+| Water under the drone mirroring the light (5 aligned + 15 rippling glints that switch with it) | 0.85 (0.93 / 0.72 / 0.90) | 0 / 2160 |
+| 10 stray retroreflectors (sign or vest patches) switching with the light | **0.55** (0.17 / 0.66 / 0.83) | 0 / 2160 |
+| Dirt or wear, R_A halved | 0.92 | |
+| None (30 glints) | | 0 / 2160 |
+
+What these show:
+
+- **Power sets a cliff.** 3 W fails at 9-12 m once the beam covers the field (±30°), and 10 W works.
+  A ±20° beam needs only 3 W but loses payloads near the edge of the 70° field. **Specify about
+  10 W optical in ±30°** (12.5 W electrical while blinking), or a ±20° beam with tighter centring.
+- **Grade.**
+  - Diamond grade is needed for 12 m.
+  - High-intensity prismatic (Type III/IV) reaches about 9 m.
+  - Glass-bead engineering grade is too weak above about 3 m.
+- **Patch size.** 4 cm holds to 12 m. 2 cm stops at about 9 m (2 px across is the limit).
+- **Sun behind the drone is the one hard failure.** Within about 10° of the anti-sun direction, the
+  sun's own retroreflection outshines the illuminator (r_sun = 19 at 5°, 4.7 at 10°, 2.1 at 15°,
+  against r = 2.2). The patches then saturate in every frame and vanish from the difference.
+  - A 0.5 m drone shadows only the first 1.6° at 9.1 m.
+  - With a nadir camera this needs the sun high: the sun-camera angle is at least 90° minus the
+    sun's elevation minus the payload's off-axis angle (up to ~18°). So it is a summer-noon,
+    low-latitude risk, not an everyday one.
+  - Mitigations: fly the approach with the sun off to one side; or meter exposure on the saturated
+    patches and use them as a single-frame bright constellation, since under sun the tape is a
+    beacon on its own (single-frame detection with the sun at 15°: 0.99 on asphalt, 0.22 on grass).
+- **Things that switch with the light pass the timing gate by design.** Stray retroreflectors and
+  water mirroring the illuminator are rejected only by geometry and the range check: no false
+  constellations in 2160 empty frames each, and 0 in 4000 random frames even with 40 stray
+  points in view (one layout; a codebook of N layouts raises the chance by about N). They do crowd the labelling, which considers the 10 brightest candidates: detection falls
+  to 0.55 with 10 bright strays. A size check (the patch's known size against a point-like glint)
+  would recover most of that. It is not implemented here.
+- **Continuous light without differencing is not enough in clutter.** The single-frame
+  bright-spot detector (top-hat, size filter) works at 3 m. At 9.1 m it fails on grass (0.00) and
+  mostly on concrete (0.18); asphalt (0.98) works because the ground is dark. Unlit, the white
+  dots on the black lid are a usable passive marker only at short range (1.00 at 3 m, 0.01 at
+  9.1 m).
+
+**Identity from layout geometry alone** (`retro.codebook`). Five patch centres are drawn at random
+in the 30x30 cm area, at least patch size + 3.5 cm apart (resolvable at 12 m). A layout is kept only
+if every wrong labelling of itself, and of every other kept layout, leaves a scale-free similarity
+residual of at least 2τ. Then nearest-layout decoding is right whenever the observed residual is
+below τ. τ = 5% covers the off-axis perspective and a 10° tilt as seen; τ = 3% applies after
+rectifying with the IMU attitude.
+
+| Residual budget | 2 cm patches | 4 cm patches | Decode errors (300 per row, at 12 m) |
+|---|---|---|---|
+| τ = 5%, the image as seen | ≥ 1919 | ≥ 542 | 0 |
+| τ = 3%, rectified with the IMU attitude | ≥ 2502 | ≥ 625 | 0 |
+
+(8000 random candidates per row. An earlier, longer run with 30,000 candidates at τ = 5% found ≥ 4580
+and ≥ 1383, so the counts are not saturated.)
+
+So geometry alone gives **hundreds to thousands of distinguishable payload IDs** in 30x30 cm. These
+are greedy lower bounds. Blink codes are not needed, and the ID is available from the first pose.
+
+**Hardware facts:**
+- **Electrical power**, ASSUMED 40% wall-plug efficiency:
+  - 10 W optical = 25 W continuous, or 12.5 W blinking at 50%;
+  - about 0.25 W if the light is strobed only during the exposure (0.1-0.2 ms every other frame).
+- **Strobe sync.** Arducam's application note for its OV9281 UVC cameras documents an
+  external-trigger mode and a 3.3 V active-high strobe output, with pulse widths that depend on the
+  frame rate ([Arducam: OV9281 external trigger][ard-ov9281]). It also reports 100 FPS in trigger
+  mode only at the shortest manual exposure. **Whether the B0332 board exposes the strobe or FSIN
+  pins, and their labels, is not confirmed.** Check the B0332 user guide or the board itself.
+  Without it, the free-running blink above works: sync is a power saving, not a requirement.
+- **Eye safety** (first estimate: the IEC 62471 IR-A cornea/lens limit, 100 W/m² for t > 1000 s,
+  850 nm). With 10 W in ±30° the limit is reached within **0.34 m** of the light (0.24 m blinking),
+  and 0.49 m at 20 W. Near a hovering drone no one is that close, but it matters on the bench and
+  during handling. An 850 nm light is invisible, so add a visible indicator and an interlock. The
+  retinal and blue-light (white) limits depend on emitter radiance and need the datasheet. A 10 W
+  white light gives about 0.14 W/m² at 9.1 m, which dazzles but is not hazardous.
+
+**Verdict on tape.**
+- **Competitive with the active LEDs at 6-12 m** under the conditions above: 0.95-1.00 detection,
+  lateral 0.1-0.7 cm, ID from geometry, and nothing powered on the payload.
+- **The cost moves to the drone:** a 10 W light and about 12 W of power.
+- **It adds one blind spot the LEDs do not have:** the sun near the anti-solar direction.
+- **Against the printed or CAD tag,** it wins above 9 m with a 30x30 cm footprint. A 30 cm tag stops
+  at about 9 m (Sections 4.4 and 12.2), and 4 cm tape patches reach 12 m. It loses on yaw
+  (1-1.7° against 0.1-1° for a tag) and close up (a tag gives 0.01-0.1 cm and sub-0.2° PnP yaw at
+  1-3 m).
+
+### 12.2 AprilTag built into the payload's CAD
+
+Payload: a cylinder of diameter D 20-40 cm and length 45 cm, rendered by ray casting
+([mc/cylinder.py](mc/cylinder.py): curved side, end caps, box features, sun-and-sky shading). Each
+cell has 20 single frames per ground (grass, concrete, asphalt), with 10 glints and exposure metered
+on the tag's light colour.
+
+![cadtag](figs/fig12_cadtag.png)
+
+| Placement (tag36h11) | 1 m | 3 m | 6 m | 9.1 m | 12 m | Lateral p95 (≤ 3 m / ≥ 9 m) | Yaw p95 (≤ 3 m / ≥ 9 m) |
+|---|---|---|---|---|---|---|---|
+| End face, D 20 cm (13.4 cm tag), printed | 1.00 | 1.00 | 1.00 | **0.00** | 0.00 | 0.08 cm | 1.0° |
+| End face, D 30 cm (20.2 cm tag), printed | 0.95 | 1.00 | 1.00 | **1.00** | 0.00 | 0.17 / 0.07 cm | 1.0 / 1.0° |
+| ... two-tone plastic (ρ 0.08 / 0.60) | 1.00 | 1.00 | 0.98 | 1.00 | 0.00 | 0.17 / 0.08 cm | 1.0 / 0.8° |
+| End face, D 40 cm (26.9 cm tag), printed | 0.85* | 0.98 | 1.00 | 1.00 | **1.00** | 0.30 / 0.07 cm | 1.0 / 0.8° |
+| Lying cylinder, 12 cm tag wrapped, 4 copies | 0.63 | 0.67 | 0.08 | 0.00 | 0.00 | 0.17 cm | 0.15° |
+| Lying cylinder, 20 cm tag wrapped, 4 copies | 0.30 | 0.43 | 0.32 | 0.07 | 0.00 | 0.40 cm | 0.19° |
+| Upright cylinder, tags wrapped on the wall | **0.00** | 0.00 | 0.00 | 0.00 | | | |
+
+\* At 1 m a 40 cm payload placed off-centre is partly outside the frame.
+
+No wrong IDs in 4800 trials.
+
+- **The end face works, and its size sets the range.** The rule from Section 4.4 holds: about 2 px
+  per cell. A tag on a D-cm face reaches roughly `D × 0.95/√2 / 10 × fx / 2` metres: about 6 m for
+  20 cm, 9 m for 30 cm and 12 m for 40 cm. Two-tone plastic (contrast 0.08/0.60) performs like print.
+- **Yaw from the end-face tag** is about 1° p95 against the payload's true yaw, from 1 to 12 m. That
+  includes up to 10° of payload tilt. The PnP yaw is better close up (Section 11.5: 0.02-0.1° at
+  1-3 m).
+- **Wrapping round the curve does not work well.**
+  - A 20 cm tag on a 15 cm radius spans 76° of arc. The decoder assumes a flat square, and reads it
+    only when its centre faces within about 15° of straight up (0.96). It reads 0.07 at 15-30° and 0
+    beyond.
+  - A 12 cm tag (46° of arc) is more tolerant (0.86 at 0-15°, 0.71 at 15-30°) but shorter-ranged.
+  - Four copies around the circumference still leave gaps (0.00-0.22 at 30-60° of roll).
+  - **A lying payload's roll is arbitrary, so a wrapped tag is not a reliable primary marker.** On an
+    upright payload the wall is seen edge-on from above and never read.
+- **Same-colour relief: 0-5% at every sun elevation and depth tested** (2-10 mm, 10-75°).
+  - Seen from straight above, the walls are invisible, and a recessed floor is as bright as a
+    raised top. The only contrast is the shadow of a wall on a recess, a strip `depth / tan(sun
+    elevation)` wide on the sun side.
+  - Recess edges parallel to the sun's azimuth cast no shadow at all, so the square's border breaks
+    on two sides, and the cells' interiors only fill in with a very low sun.
+  - **Contrast must come from material, not shape:** two colours, an inlaid or printed insert, or
+    matte against gloss. Matte against gloss was not simulated; gloss risks the sun glint that
+    already defeats tags (Section 11.5).
+
+**ID, two schemes:**
+1. **A different tag ID per payload:** tag36h11 has 587 codes at minimum Hamming distance 11. No
+   wrong IDs anywhere in this study with hamming-0 decoding. A moulded tag is the same for every part
+   from one mould, so a per-payload ID needs a variable element: an insert, a label, or a laser-marked
+   face.
+2. **The same tag on every payload plus an 8-bit ring code** (7 bits + parity in the four circular
+   segments between the tag and the rim, read through the tag's pose):
+
+   | Given the tag was found (D 30 cm) | 1 m | 2 m | 3 m | 6 m | 9.1 m |
+   |---|---|---|---|---|---|
+   | Ring read, printed / two-tone | 0.84 / 0.88 | 1.00 | 1.00 | 1.00 | 1.00 |
+   | Wrong ring IDs | 0 | 0 | 0 | 0 | 0 |
+
+   The ring's cells (2.4 cm) are larger than the tag's (2.0 cm), so it reads wherever the tag does.
+   At 1 m some cells fall outside the frame. Scheme 2 suits a single moulded tag with a cheap per-unit
+   marking (128 IDs). Scheme 1 is simpler where the tag itself can vary.
+3. **Colour codes are not possible:** the OV9281 is monochrome. Grey levels or binary cells only.
+
+### 12.3 Markerless: yaw from fitting the CAD model
+
+**Method** (no learning). The known cylinder is rendered for candidate poses and compared with the
+image patch by normalised cross-correlation, which uses silhouette, edges and shading together.
+- **Known:** height (rangefinder) and sun direction (time and place). The lateral position starts
+  from the truth plus 2 px of noise.
+- **Search:** yaw every 3° over 360°, then x, y on a 0.75 px grid, then yaw ±3° at 0.25°.
+- **Truth:** upright payloads tilt 0-2° (the fit assumes 0). A 5° mismatch already costs 6-7° of yaw
+  at 1 m.
+- **Sample:** 12 trials per cell, D 30 cm, L 45 cm.
+
+![cadmodel](figs/fig13_cadmodel.png)
+
+Share of gross yaw errors (> 20°, a flip or an ambiguity) / p95 of the rest:
+
+| Payload | 1 m | 3 m | 6 m | 9.1 m | 12 m |
+|---|---|---|---|---|---|
+| Upright, plain | 0.92 / - | 0.92 / - | 1.00 / - | 0.92 / - | 0.92 / - |
+| Upright, one 4 cm latch | 0.08 / 2.7° | 0.25 / 4.3° | 0.33 / 4.6° | 0.50 / 4.0° | 0.58 / 6.1° |
+| Upright, one 6 cm latch | 0.00 / 2.5° | 0.08 / 2.4° | 0.25 / 6.2° | 0.42 / 8.5° | 0.42 / 8.4° |
+| Upright, two latches 180° apart | 0.42 / 1.3° | 0.50 / 0.5° | 0.67 | 0.67 | 0.67 |
+| Upright, dark notch on the top rim, 4 cm | 0.00 / 2.7° | 0.00 / 3.1° | 0.00 / 4.6° | 0.33 / 11° | 0.33 / 15° |
+| Lying, plain | 0.50 / 0.1° | 0.08 / 0.5° | 0.58 / 1.2° | 0.50 / 5.3° | 0.33 / 10° |
+| Lying, 6 cm handle on one end | 0.00 / 0.3° | 0.00 / 0.7° | 0.00 / 1.2° | 0.17 / 4.9° | 0.08 / 3.8° |
+
+- **Symmetry decides.**
+  - A plain upright cylinder has no yaw at all: every answer is equally good.
+  - Two features 180° apart, or a plain lying cylinder (the axis has no head or tail), leave a 180°
+    ambiguity: about half the fits flip.
+  - **One asymmetric feature resolves it,** but only while it is big enough in the image.
+- **Feature size is pixels.** A feature of s cm covers `s · fx / h` px: a 4 cm latch is 4 px at
+  9.1 m, and gross errors rise above 25-50% beyond 3-6 m. A 6 cm end handle on a lying payload
+  stays flip-free to 6 m with p95 ≤ 1.2°.
+- **Where it works, the precision is acceptable.**
+  - The silhouette fixes the axis of a lying payload to 0.1-1.2° at ≤ 6 m.
+  - An upright payload's yaw comes only from a small feature on its rim: 2.5-4.6° p95 at ≤ 6 m.
+    That **misses ±2°**.
+- **The CAD tag fixes all of it.** An end-face tag gives yaw that is unambiguous (the code is
+  asymmetric) and accurate to about 1° p95, at every altitude where it decodes (Section 12.2).
+  Markerless fitting is then a fallback for attitude, not for identity: it cannot tell two identical
+  payloads apart.
+- **Limits of the fit:**
+  - no cast shadows on the ground (in reality they add edges, and can mislead);
+  - a known sun and a known height;
+  - a perfect CAD model;
+  - fixed upright or lying poses;
+  - 12 trials per cell.
+
+A learned method could do better. A separate session is surveying those.
+
+### 12.4 Limits of this update
+
+- **R_A tables, tape diffuse whiteness, two-tone reflectances and wall-plug efficiency are
+  assumptions.** The illuminator beam is modelled as top-hat. R_A at 850 nm is assumed equal to the
+  visible value.
+- **The sun-retroreflection model** uses the sun's normal irradiance on a patch that faces the sun
+  within a few degrees, and a single sun elevation (80°) for the ground.
+- **Known-phase gating assumes** the drone can time its light against the camera's exposures to
+  within part of a frame (Section 12.1). That needs a one-off latency calibration, or the strobe
+  signal.
+- **Rendered cylinders have no cast shadows or specular highlights** (gloss was studied for flat
+  tags in Section 11.5).
+- **Sample sizes:** 6 tape sequences per ground and cell (rates ±0.1); 20 CAD-tag trials per ground
+  and cell; 12 model-fit trials per cell.
+
+[ard-ov9281]: https://arducam-doc.pages.dev/UVC-Camera/Appilcation-Note/External-Trigger-Mode/OV9281-Global-Shutter
+
+**Reproduce this update:**
+
+```powershell
+cd %USERPROFILE%\projects\dbvf_marker_compare
+.venv\Scripts\python -m experiments.retro --seqs 6 --procs 5        # ~30 min
+.venv\Scripts\python -m experiments.retro --set codebook            # layouts + stray retroreflectors
+.venv\Scripts\python -m experiments.cadtag --trials 20 --procs 5    # ~3 min
+.venv\Scripts\python -m experiments.cadmodel --trials 12 --procs 5  # ~1.5 min
+.venv\Scripts\python -m experiments.analyze_passive                 # figs/fig11-13, results/tables_passive.md
 ```

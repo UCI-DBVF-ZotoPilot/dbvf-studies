@@ -1,0 +1,9 @@
+decode_errors,layouts,patch_cm,rule,tau,trials
+0,1919,2.0,image as seen (off-axis perspective + tilt): tau 5%,0.05,300
+0,542,4.0,image as seen (off-axis perspective + tilt): tau 5%,0.05,300
+0,2502,2.0,rectified with the IMU attitude (tilt only): tau 3%,0.03,300
+0,625,4.0,rectified with the IMU attitude (tilt only): tau 3%,0.03,300
+0,1,,"5 stray retroreflectors in view, random positions",0.05,4000
+0,1,,"10 stray retroreflectors in view, random positions",0.05,4000
+0,1,,"20 stray retroreflectors in view, random positions",0.05,4000
+0,1,,"40 stray retroreflectors in view, random positions",0.05,4000

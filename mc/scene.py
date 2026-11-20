@@ -109,10 +109,13 @@ class Payload:
     leds: (N, 2) LED positions on the lid, metres, lid centre = origin.
     """
 
-    def __init__(self, texture, lid_m=0.40, leds=None):
+    def __init__(self, texture, lid_m=0.40, leds=None, emit=None):
         self.texture = texture.astype(np.float32)
         self.lid_m = lid_m
         self.leds = None if leds is None else np.asarray(leds, float)
+        # optional emissive layer, same grid as the texture (0..1 coverage): retroreflective patches
+        # whose brightness is set per frame by the illuminator (render_signal's emit_dn10)
+        self.emit = None if emit is None else emit.astype(np.float32)
 
     def tex_to_lid(self):
         """Texture pixel (u, v) -> lid metres (X, Y, 1). Pixel centres at integers."""
@@ -125,10 +128,11 @@ def plane_homography(K, R, t):
 
 
 def render_signal(cam: Camera, bg, ground, filt, payload: Payload, R, t, led_flux_dn10=0.0,
-                  led_sigma_px=0.15):
+                  led_sigma_px=0.15, emit_dn10=0.0):
     """bg: mean-1 background (H, W). Returns linear DN10 scene with the payload composited.
 
     led_flux_dn10: total LED flux per LED (sum over pixels, DN10). 0 = LEDs off.
+    emit_dn10: brightness added where payload.emit = 1 (DN10 per pixel), e.g. retroreflected light.
     """
     rho_g = radiometry.effective_reflectance(ground, filt)
     img = bg * cam.ground_dn10
@@ -151,6 +155,8 @@ def render_signal(cam: Camera, bg, ground, filt, payload: Payload, R, t, led_flu
     tex = cv2.warpPerspective(payload.texture, Hs, size, flags=cv2.INTER_NEAREST, borderValue=0)
     mask = cv2.warpPerspective(np.ones_like(payload.texture), Hs, size, flags=cv2.INTER_NEAREST, borderValue=0)
     patch = tex / rho_g * cam.ground_dn10
+    if emit_dn10 > 0 and payload.emit is not None:
+        patch += emit_dn10 * cv2.warpPerspective(payload.emit, Hs, size, flags=cv2.INTER_NEAREST, borderValue=0)
     if led_flux_dn10 > 0 and payload.leds is not None:
         pts = np.column_stack([payload.leds, np.ones(len(payload.leds))]) @ (A @ H).T
         pts = pts[:, :2] / pts[:, 2:]
@@ -198,6 +204,7 @@ class GlintField:
 
     def __init__(self, cam: Camera, rng, n=30, gain=1.0, peak=20.0, mix=(1, 1, 1)):
         k = rng.choice(3, n, p=np.array(mix, float) / sum(mix))   # 0 static, 1 flicker, 2 drift
+        self.sync = np.zeros(n, bool)                  # lit only while the drone's illuminator is on
         self.kind = k
         self.xy = rng.uniform([0, 0], [cam.width, cam.height], (n, 2))
         self.r = rng.uniform(0.4, 1.5, n)
@@ -208,17 +215,39 @@ class GlintField:
         self.v = rng.uniform(0.5, 3.0, n)[:, None] * np.column_stack([np.cos(ang), np.sin(ang)])
         self.rng = rng
 
+    def add_sync(self, cam: Camera, rng, n, centre=None, radius=None, ripple=0.0, peak=20.0, gain=1.0):
+        """Add n glints lit by the drone's own illuminator (they switch WITH its code):
+        a mirror-like water surface or stray retroreflectors. ripple = chance per frame that a
+        facet is misaligned (water waves); 0 = always aligned (flat water, road-sign patch).
+        centre/radius: confine them to a disc (water under the drone), else anywhere."""
+        if centre is None:
+            xy = rng.uniform([0, 0], [cam.width, cam.height], (n, 2))
+        else:
+            a, r = rng.uniform(0, 2 * np.pi, n), radius * np.sqrt(rng.random(n))
+            xy = np.asarray(centre, float) + np.column_stack([r * np.cos(a), r * np.sin(a)])
+        self.kind = np.concatenate([self.kind, np.full(n, 3)])
+        self.xy = np.vstack([self.xy, xy])
+        self.r = np.concatenate([self.r, rng.uniform(0.4, 1.5, n)])
+        self.amp = np.concatenate([self.amp, rng.uniform(2, peak, n) * gain * cam.ground_dn10])
+        self.q = np.concatenate([self.q, np.full(n, ripple)])
+        self.on = np.concatenate([self.on, np.ones(n, bool)])
+        self.v = np.vstack([self.v, np.zeros((n, 2))])
+        self.sync = np.concatenate([self.sync, np.ones(n, bool)])
+
     def step(self):
         """Advance one frame: flickers may switch, drifters move."""
         sw = (self.kind == 1) & (self.rng.random(len(self.kind)) < self.q)
         self.on = np.where(sw, ~self.on, self.on)
+        # synchronised glints: aligned unless a ripple tilts the facet away this frame
+        self.on = np.where(self.kind == 3, self.rng.random(len(self.kind)) >= self.q, self.on)
         self.xy = self.xy + np.where((self.kind == 2)[:, None], self.v, 0.0)
 
-    def render(self, img, cam: Camera, Rc):
+    def render(self, img, cam: Camera, Rc, illum_on=True):
         Hr = cam.K @ Rc @ np.linalg.inv(cam.K)
         p = np.column_stack([self.xy, np.ones(len(self.xy))]) @ Hr.T
         p = p[:, :2] / p[:, 2:]
-        lit = (self.kind != 1) | self.on
+        lit = ((self.kind == 0) | (self.kind == 2) | ((self.kind == 1) & self.on)
+               | ((self.kind == 3) & self.on & bool(illum_on)))
         for (x, y), r, a in zip(p[lit], self.r[lit], self.amp[lit]):
             x0, y0 = int(x) - 5, int(y) - 5
             yy, xx = np.mgrid[y0:y0 + 11, x0:x0 + 11]

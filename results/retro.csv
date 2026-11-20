@@ -1,0 +1,649 @@
+P,ae,alpha_sun,beam,dirt,first_ok_ms,grade,ground,h,id,illum,mode,ms_per_frame,n_frames,n_ok,n_trans,n_wrong,offset,part,payload,seed,size,steady_rate,stress
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,1.0,193,850 nm,gated,47.776766666659874,,44,46,0,0.02,altitude,True,95000001,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,1.0,194,850 nm,gated,48.68528916664824,,39,41,0,0.02,altitude,True,95000002,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,1.0,195,850 nm,gated,47.97857749999821,,40,42,0,0.02,altitude,True,95000003,0.04,1.0,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",grass,1.0,196,850 nm,gated,46.95308833333911,,36,38,0,0.02,altitude,True,95000004,0.04,1.0,
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,1.0,197,850 nm,gated,46.52550666666381,,30,32,0,0.02,altitude,True,95000005,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,1.0,198,850 nm,gated,47.78564833331984,,36,38,0,0.02,altitude,True,95000006,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,1.0,199,850 nm,gated,50.664601666661234,,45,47,0,0.02,altitude,True,95000007,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",concrete,1.0,200,850 nm,gated,52.68475833333165,,31,40,0,0.02,altitude,True,95000008,0.04,0.8157894736842105,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,1.0,201,850 nm,gated,49.67365749998862,,32,34,0,0.02,altitude,True,95000009,0.04,1.0,
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",concrete,1.0,202,850 nm,gated,50.83665750001577,,34,36,0,0.02,altitude,True,95000010,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,1.0,203,850 nm,gated,51.8830166666703,,37,39,0,0.02,altitude,True,95000011,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,1.0,204,850 nm,gated,54.00990083332241,,38,40,0,0.02,altitude,True,95000012,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,1.0,205,850 nm,gated,50.23575499999424,,37,39,0,0.02,altitude,True,95000013,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,1.0,206,850 nm,gated,50.28600166666971,,38,40,0,0.02,altitude,True,95000014,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,1.0,207,850 nm,gated,49.714785833324036,,38,40,0,0.02,altitude,True,95000015,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,1.0,208,850 nm,gated,46.602482499990096,,38,40,0,0.02,altitude,True,95000016,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,1.0,209,850 nm,gated,46.540938333328086,,33,35,0,0.02,altitude,True,95000017,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,1.0,210,850 nm,gated,47.34689833333808,,33,35,0,0.02,altitude,True,95000018,0.04,1.0,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",grass,3.0,211,850 nm,gated,42.089029166678905,,37,39,0,0.02,altitude,True,95000019,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,3.0,212,850 nm,gated,42.557846666659316,,34,36,0,0.02,altitude,True,95000020,0.04,1.0,
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,3.0,213,850 nm,gated,42.35565333331882,,33,35,0,0.02,altitude,True,95000021,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,3.0,214,850 nm,gated,42.278362500019284,,33,35,0,0.02,altitude,True,95000022,0.04,1.0,
+10.0,patch,,30.0,,140.0,"XI (diamond grade, prismatic)",grass,3.0,215,850 nm,gated,42.933097500008444,,32,34,0,0.02,altitude,True,95000023,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,3.0,216,850 nm,gated,43.41596583332527,,36,38,0,0.02,altitude,True,95000024,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,3.0,217,850 nm,gated,48.82327583333487,,38,40,0,0.02,altitude,True,95000025,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,3.0,218,850 nm,gated,47.202090000003714,,34,36,0,0.02,altitude,True,95000026,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,3.0,219,850 nm,gated,45.65075166665338,,30,34,0,0.02,altitude,True,95000027,0.04,0.9375,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,3.0,220,850 nm,gated,47.37424083335403,,40,42,0,0.02,altitude,True,95000028,0.04,1.0,
+10.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",concrete,3.0,221,850 nm,gated,46.2048525000076,,32,34,0,0.02,altitude,True,95000029,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,3.0,222,850 nm,gated,46.99782999999419,,38,40,0,0.02,altitude,True,95000030,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,3.0,223,850 nm,gated,44.64136500000677,,44,46,0,0.02,altitude,True,95000031,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,3.0,224,850 nm,gated,43.63311583332082,,45,47,0,0.02,altitude,True,95000032,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,3.0,225,850 nm,gated,48.304067500005964,,36,38,0,0.02,altitude,True,95000033,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,3.0,226,850 nm,gated,48.26556499998939,,36,38,0,0.02,altitude,True,95000034,0.04,1.0,
+10.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",asphalt,3.0,227,850 nm,gated,43.67294666668992,,41,44,0,0.02,altitude,True,95000035,0.04,0.9761904761904762,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,3.0,228,850 nm,gated,42.856063333329075,,37,39,0,0.02,altitude,True,95000036,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,6.0,229,850 nm,gated,41.76393666666627,,36,38,0,0.02,altitude,True,95000037,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,6.0,230,850 nm,gated,42.16363249997812,,35,37,0,0.02,altitude,True,95000038,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,6.0,231,850 nm,gated,40.70625999999417,,38,40,0,0.02,altitude,True,95000039,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,6.0,232,850 nm,gated,42.43000166664691,,38,40,0,0.02,altitude,True,95000040,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,6.0,233,850 nm,gated,41.50210916665552,,38,40,0,0.02,altitude,True,95000041,0.04,1.0,
+10.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",grass,6.0,234,850 nm,gated,41.42178583330557,,34,36,0,0.02,altitude,True,95000042,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,6.0,235,850 nm,gated,45.620449166654,,33,35,0,0.02,altitude,True,95000043,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",concrete,6.0,236,850 nm,gated,45.82937666667325,,38,40,0,0.02,altitude,True,95000044,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,6.0,237,850 nm,gated,46.14358250000805,,35,37,0,0.02,altitude,True,95000045,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,6.0,238,850 nm,gated,46.048390833311714,,36,38,0,0.02,altitude,True,95000046,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",concrete,6.0,239,850 nm,gated,44.64299500001895,,42,44,0,0.02,altitude,True,95000047,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,6.0,240,850 nm,gated,47.59753749998102,,44,46,0,0.02,altitude,True,95000048,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,6.0,241,850 nm,gated,43.96013999997498,,43,45,0,0.02,altitude,True,95000049,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,6.0,242,850 nm,gated,40.81499249999373,,38,40,0,0.02,altitude,True,95000050,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,6.0,243,850 nm,gated,45.706344166683266,,39,41,0,0.02,altitude,True,95000051,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,6.0,244,850 nm,gated,40.378149166675335,,36,38,0,0.02,altitude,True,95000052,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,6.0,245,850 nm,gated,41.58859749998859,,35,37,0,0.02,altitude,True,95000053,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,6.0,246,850 nm,gated,47.33033250001123,,39,41,0,0.02,altitude,True,95000054,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,9.144,247,850 nm,gated,41.46168416667327,,43,45,0,0.02,altitude,True,95000055,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,248,850 nm,gated,41.386133333314014,,43,45,0,0.02,altitude,True,95000056,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,9.144,249,850 nm,gated,41.845712499980436,,35,37,0,0.02,altitude,True,95000057,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,250,850 nm,gated,42.27426249999553,,35,37,0,0.02,altitude,True,95000058,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,9.144,251,850 nm,gated,41.80977666665058,,41,43,0,0.02,altitude,True,95000059,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,252,850 nm,gated,42.4110100000083,,41,43,0,0.02,altitude,True,95000060,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,253,850 nm,gated,44.12010250001307,,45,47,0,0.02,altitude,True,95000061,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,254,850 nm,gated,44.9407258333243,,40,42,0,0.02,altitude,True,95000062,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,255,850 nm,gated,45.70699000002302,,41,43,0,0.02,altitude,True,95000063,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,0,850 nm,gated,45.49681833332215,,40,44,0,0.02,altitude,True,95000064,0.04,0.9523809523809523,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,9.144,1,850 nm,gated,43.48776916664671,,45,47,0,0.02,altitude,True,95000065,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,2,850 nm,gated,46.21925583332995,,38,42,0,0.02,altitude,True,95000066,0.04,0.95,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",asphalt,9.144,3,850 nm,gated,41.25689499999984,,36,40,0,0.02,altitude,True,95000067,0.04,0.9473684210526315,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,4,850 nm,gated,46.24621833333246,,38,40,0,0.02,altitude,True,95000068,0.04,1.0,
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",asphalt,9.144,5,850 nm,gated,46.39388833332608,,35,37,0,0.02,altitude,True,95000069,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,6,850 nm,gated,47.30258249998466,,40,42,0,0.02,altitude,True,95000070,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,7,850 nm,gated,40.37751750001917,,42,44,0,0.02,altitude,True,95000071,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,8,850 nm,gated,39.878450833324074,,40,42,0,0.02,altitude,True,95000072,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,12.0,9,850 nm,gated,40.97509583331581,,33,35,0,0.02,altitude,True,95000073,0.04,1.0,
+10.0,patch,,30.0,,180.0,"XI (diamond grade, prismatic)",grass,12.0,10,850 nm,gated,41.457487500004696,,31,33,0,0.02,altitude,True,95000074,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,12.0,11,850 nm,gated,40.86368999999953,,36,38,0,0.02,altitude,True,95000075,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,12.0,12,850 nm,gated,41.60522750001595,,37,39,0,0.02,altitude,True,95000076,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,12.0,13,850 nm,gated,40.68027166664857,,39,41,0,0.02,altitude,True,95000077,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,12.0,14,850 nm,gated,40.70242083331929,,37,39,0,0.02,altitude,True,95000078,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,12.0,15,850 nm,gated,45.43792416667808,,35,43,0,0.02,altitude,True,95000079,0.04,0.8536585365853658,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,12.0,16,850 nm,gated,46.03946916665033,,31,41,0,0.02,altitude,True,95000080,0.04,0.7948717948717948,
+10.0,patch,,30.0,,190.0,"XI (diamond grade, prismatic)",concrete,12.0,17,850 nm,gated,44.652753333351335,,29,33,0,0.02,altitude,True,95000081,0.04,0.9354838709677419,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",concrete,12.0,18,850 nm,gated,44.108824166687555,,32,34,0,0.02,altitude,True,95000082,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,12.0,19,850 nm,gated,44.846544999988204,,39,41,0,0.02,altitude,True,95000083,0.04,1.0,
+10.0,patch,,30.0,,190.0,"XI (diamond grade, prismatic)",concrete,12.0,20,850 nm,gated,45.4016416666794,,22,36,0,0.02,altitude,True,95000084,0.04,0.7096774193548387,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,21,850 nm,gated,41.65854833333166,,33,35,0,0.02,altitude,True,95000085,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,22,850 nm,gated,41.006195833354774,,33,35,0,0.02,altitude,True,95000086,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,12.0,23,850 nm,gated,49.377210833305675,,34,36,0,0.02,altitude,True,95000087,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,12.0,24,850 nm,gated,41.55940833331139,,37,41,0,0.02,altitude,True,95000088,0.04,0.9487179487179487,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",asphalt,12.0,25,850 nm,gated,44.906365833351934,,35,39,0,0.02,altitude,True,95000089,0.04,0.9459459459459459,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,12.0,26,850 nm,gated,41.39088083332657,,33,35,0,0.02,altitude,True,95000090,0.04,1.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,27,850 nm,gated,41.10743166665998,,0,36,0,0.02,power,True,95000091,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,28,850 nm,gated,41.53812583332789,,0,40,0,0.02,power,True,95000092,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,29,850 nm,gated,41.25723833334026,,0,31,0,0.02,power,True,95000093,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,30,850 nm,gated,40.94654416667254,,0,40,0,0.02,power,True,95000094,0.04,0.0,
+3.0,patch,,30.0,,1100.0,"XI (diamond grade, prismatic)",grass,9.144,31,850 nm,gated,40.6433350000043,,1,42,0,0.02,power,True,95000095,0.04,0.2,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,32,850 nm,gated,40.191106666649524,,0,41,0,0.02,power,True,95000096,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,33,850 nm,gated,44.54900083331571,,0,36,0,0.02,power,True,95000097,0.04,0.0,
+3.0,patch,,30.0,,500.0,"XI (diamond grade, prismatic)",concrete,9.144,34,850 nm,gated,47.3605275000106,,2,33,0,0.02,power,True,95000098,0.04,0.10526315789473684,
+3.0,patch,,30.0,,980.0,"XI (diamond grade, prismatic)",concrete,9.144,35,850 nm,gated,47.99137583334717,,1,42,0,0.02,power,True,95000099,0.04,0.1,
+3.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,36,850 nm,gated,44.702013333335344,,1,33,0,0.02,power,True,95000100,0.04,0.03333333333333333,
+3.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,37,850 nm,gated,43.42099583333644,,5,36,0,0.02,power,True,95000101,0.04,0.15151515151515152,
+3.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,38,850 nm,gated,45.68775249999817,,3,36,0,0.02,power,True,95000102,0.04,0.09090909090909091,
+3.0,patch,,30.0,,430.0,"XI (diamond grade, prismatic)",asphalt,9.144,39,850 nm,gated,47.17478166664174,,1,35,0,0.02,power,True,95000103,0.04,0.041666666666666664,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,40,850 nm,gated,40.8138533333234,,0,33,0,0.02,power,True,95000104,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,41,850 nm,gated,40.66736250000152,,0,34,0,0.02,power,True,95000105,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,42,850 nm,gated,39.22270916667306,,0,30,0,0.02,power,True,95000106,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,43,850 nm,gated,45.12795333333391,,0,31,0,0.02,power,True,95000107,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,44,850 nm,gated,44.4127341666596,,0,34,0,0.02,power,True,95000108,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,45,850 nm,gated,41.3724941666563,,0,29,0,0.02,power,True,95000109,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,46,850 nm,gated,40.70718416666447,,0,35,0,0.02,power,True,95000110,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,47,850 nm,gated,40.17227916668465,,0,39,0,0.02,power,True,95000111,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,48,850 nm,gated,40.769120833344154,,0,37,0,0.02,power,True,95000112,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,49,850 nm,gated,41.130404166657776,,0,37,0,0.02,power,True,95000113,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,50,850 nm,gated,41.13663916665852,,0,36,0,0.02,power,True,95000114,0.04,0.0,
+3.0,patch,,30.0,,190.0,"XI (diamond grade, prismatic)",concrete,12.0,51,850 nm,gated,46.231563333306745,,1,33,0,0.02,power,True,95000115,0.04,0.03333333333333333,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,12.0,52,850 nm,gated,42.44802666668571,,0,34,0,0.02,power,True,95000116,0.04,0.0,
+3.0,patch,,30.0,,230.0,"XI (diamond grade, prismatic)",concrete,12.0,53,850 nm,gated,44.97111083334554,,3,30,0,0.02,power,True,95000117,0.04,0.12,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,12.0,54,850 nm,gated,46.347885000007714,,0,36,0,0.02,power,True,95000118,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,12.0,55,850 nm,gated,43.402817500009405,,0,38,0,0.02,power,True,95000119,0.04,0.0,
+3.0,patch,,30.0,,520.0,"XI (diamond grade, prismatic)",concrete,12.0,56,850 nm,gated,43.9592025000214,,3,39,0,0.02,power,True,95000120,0.04,0.13636363636363635,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,57,850 nm,gated,45.775259166657634,,0,34,0,0.02,power,True,95000121,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,58,850 nm,gated,40.56960833334718,,0,37,0,0.02,power,True,95000122,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,59,850 nm,gated,50.068909999996926,,0,40,0,0.02,power,True,95000123,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,60,850 nm,gated,44.10981249999774,,0,38,0,0.02,power,True,95000124,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,61,850 nm,gated,40.01625166668722,,0,39,0,0.02,power,True,95000125,0.04,0.0,
+3.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,12.0,62,850 nm,gated,39.88990916665595,,0,40,0,0.02,power,True,95000126,0.04,0.0,
+20.0,patch,,30.0,,180.0,"XI (diamond grade, prismatic)",grass,9.144,63,850 nm,gated,43.09834999997596,,35,37,0,0.02,power,True,95000127,0.04,1.0,
+20.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,64,850 nm,gated,43.541605833343056,,40,42,0,0.02,power,True,95000128,0.04,1.0,
+20.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,9.144,65,850 nm,gated,41.052531666658375,,35,37,0,0.02,power,True,95000129,0.04,1.0,
+20.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,66,850 nm,gated,42.69208166667037,,35,37,0,0.02,power,True,95000130,0.04,1.0,
+20.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,9.144,67,850 nm,gated,40.876173333314604,,37,39,0,0.02,power,True,95000131,0.04,1.0,
+20.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,68,850 nm,gated,40.80690999999206,,34,36,0,0.02,power,True,95000132,0.04,1.0,
+20.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,69,850 nm,gated,46.72188750000714,,28,35,0,0.02,power,True,95000133,0.04,0.875,
+20.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,70,850 nm,gated,44.71073416664998,,31,33,0,0.02,power,True,95000134,0.04,1.0,
+20.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,9.144,71,850 nm,gated,46.41578083334631,,36,38,0,0.02,power,True,95000135,0.04,1.0,
+20.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,9.144,72,850 nm,gated,45.61755833334852,,36,38,0,0.02,power,True,95000136,0.04,1.0,
+20.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,73,850 nm,gated,46.26551166666104,,34,36,0,0.02,power,True,95000137,0.04,1.0,
+20.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",concrete,9.144,74,850 nm,gated,46.46510416669116,,24,30,0,0.02,power,True,95000138,0.04,0.8571428571428571,
+20.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,9.144,75,850 nm,gated,42.74183166665656,,25,31,0,0.02,power,True,95000139,0.04,0.8620689655172413,
+20.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,76,850 nm,gated,43.28272416666247,,34,36,0,0.02,power,True,95000140,0.04,1.0,
+20.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,77,850 nm,gated,40.42752333331615,,29,31,0,0.02,power,True,95000141,0.04,1.0,
+20.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",asphalt,9.144,78,850 nm,gated,46.473948333338434,,29,33,0,0.02,power,True,95000142,0.04,0.9354838709677419,
+20.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,79,850 nm,gated,46.9931341666476,,40,42,0,0.02,power,True,95000143,0.04,1.0,
+20.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,80,850 nm,gated,40.410513333335984,,32,34,0,0.02,power,True,95000144,0.04,1.0,
+20.0,patch,,30.0,,140.0,"XI (diamond grade, prismatic)",grass,12.0,81,850 nm,gated,41.64471333333495,,31,33,0,0.02,power,True,95000145,0.04,1.0,
+20.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,12.0,82,850 nm,gated,40.30225500000597,,29,31,0,0.02,power,True,95000146,0.04,1.0,
+20.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",grass,12.0,83,850 nm,gated,40.598656666679744,,26,28,0,0.02,power,True,95000147,0.04,1.0,
+20.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,12.0,84,850 nm,gated,42.04520583331638,,27,29,0,0.02,power,True,95000148,0.04,1.0,
+20.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,12.0,85,850 nm,gated,42.40647666668641,,22,24,0,0.02,power,True,95000149,0.04,1.0,
+20.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,12.0,86,850 nm,gated,41.33560749999864,,29,31,0,0.02,power,True,95000150,0.04,1.0,
+20.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",concrete,12.0,87,850 nm,gated,44.674621666672465,,30,32,0,0.02,power,True,95000151,0.04,1.0,
+20.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",concrete,12.0,88,850 nm,gated,43.759744166648794,,32,34,0,0.02,power,True,95000152,0.04,1.0,
+20.0,patch,,30.0,,220.0,"XI (diamond grade, prismatic)",concrete,12.0,89,850 nm,gated,49.42937499999971,,8,29,0,0.02,power,True,95000153,0.04,0.32,
+20.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,12.0,90,850 nm,gated,45.589079999990645,,30,32,0,0.02,power,True,95000154,0.04,1.0,
+20.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,12.0,91,850 nm,gated,45.86040833334361,,21,33,0,0.02,power,True,95000155,0.04,0.6774193548387096,
+20.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,12.0,92,850 nm,gated,44.82557999999699,,35,37,0,0.02,power,True,95000156,0.04,1.0,
+20.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,12.0,93,850 nm,gated,48.65277250000872,,33,35,0,0.02,power,True,95000157,0.04,1.0,
+20.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,94,850 nm,gated,46.263993333316954,,33,37,0,0.02,power,True,95000158,0.04,0.9428571428571428,
+20.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",asphalt,12.0,95,850 nm,gated,47.0200366666783,,33,35,0,0.02,power,True,95000159,0.04,1.0,
+20.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",asphalt,12.0,96,850 nm,gated,41.41543333334994,,36,38,0,0.02,power,True,95000160,0.04,1.0,
+20.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,12.0,97,850 nm,gated,47.63180916667503,,39,41,0,0.02,power,True,95000161,0.04,1.0,
+20.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",asphalt,12.0,98,850 nm,gated,47.751259166670934,,33,35,0,0.02,power,True,95000162,0.04,1.0,
+10.0,patch,,30.0,,80.0,III/IV (high-intensity prismatic),grass,9.144,99,850 nm,gated,41.99773083331214,,34,36,0,0.02,grade,True,95000163,0.04,1.0,
+10.0,patch,,30.0,,100.0,III/IV (high-intensity prismatic),grass,9.144,100,850 nm,gated,41.96993166666895,,32,34,0,0.02,grade,True,95000164,0.04,1.0,
+10.0,patch,,30.0,,130.0,III/IV (high-intensity prismatic),grass,9.144,101,850 nm,gated,41.726436666673784,,29,31,0,0.02,grade,True,95000165,0.04,1.0,
+10.0,patch,,30.0,,110.0,III/IV (high-intensity prismatic),grass,9.144,102,850 nm,gated,41.293980833355214,,31,33,0,0.02,grade,True,95000166,0.04,1.0,
+10.0,patch,,30.0,,80.0,III/IV (high-intensity prismatic),grass,9.144,103,850 nm,gated,42.18006166668905,,38,40,0,0.02,grade,True,95000167,0.04,1.0,
+10.0,patch,,30.0,,100.0,III/IV (high-intensity prismatic),grass,9.144,104,850 nm,gated,41.036060833327305,,32,34,0,0.02,grade,True,95000168,0.04,1.0,
+10.0,patch,,30.0,,70.0,III/IV (high-intensity prismatic),concrete,9.144,105,850 nm,gated,46.005371666645566,,26,30,0,0.02,grade,True,95000169,0.04,0.9285714285714286,
+10.0,patch,,30.0,,90.0,III/IV (high-intensity prismatic),concrete,9.144,106,850 nm,gated,43.75385499997719,,26,30,0,0.02,grade,True,95000170,0.04,0.9285714285714286,
+10.0,patch,,30.0,,70.0,III/IV (high-intensity prismatic),concrete,9.144,107,850 nm,gated,43.44516500001797,,31,35,0,0.02,grade,True,95000171,0.04,0.9393939393939394,
+10.0,patch,,30.0,,140.0,III/IV (high-intensity prismatic),concrete,9.144,108,850 nm,gated,46.80531499998324,,32,34,0,0.02,grade,True,95000172,0.04,1.0,
+10.0,patch,,30.0,,50.0,III/IV (high-intensity prismatic),concrete,9.144,109,850 nm,gated,44.967783333322586,,32,34,0,0.02,grade,True,95000173,0.04,1.0,
+10.0,patch,,30.0,,50.0,III/IV (high-intensity prismatic),concrete,9.144,110,850 nm,gated,44.111401666668826,,30,36,0,0.02,grade,True,95000174,0.04,0.8823529411764706,
+10.0,patch,,30.0,,90.0,III/IV (high-intensity prismatic),asphalt,9.144,111,850 nm,gated,43.03377916667159,,34,36,0,0.02,grade,True,95000175,0.04,1.0,
+10.0,patch,,30.0,,70.0,III/IV (high-intensity prismatic),asphalt,9.144,112,850 nm,gated,47.77596916668093,,32,37,0,0.02,grade,True,95000176,0.04,0.9142857142857143,
+10.0,patch,,30.0,,90.0,III/IV (high-intensity prismatic),asphalt,9.144,113,850 nm,gated,41.43557833334247,,30,32,0,0.02,grade,True,95000177,0.04,1.0,
+10.0,patch,,30.0,,130.0,III/IV (high-intensity prismatic),asphalt,9.144,114,850 nm,gated,42.75766166665562,,22,35,0,0.02,grade,True,95000178,0.04,0.6666666666666666,
+10.0,patch,,30.0,,60.0,III/IV (high-intensity prismatic),asphalt,9.144,115,850 nm,gated,42.96261833333119,,32,38,0,0.02,grade,True,95000179,0.04,0.8888888888888888,
+10.0,patch,,30.0,,100.0,III/IV (high-intensity prismatic),asphalt,9.144,116,850 nm,gated,40.801224166655935,,32,34,0,0.02,grade,True,95000180,0.04,1.0,
+10.0,patch,,30.0,,280.0,III/IV (high-intensity prismatic),grass,12.0,117,850 nm,gated,40.13224000000264,,3,35,0,0.02,grade,True,95000181,0.04,0.11538461538461539,
+10.0,patch,,30.0,,310.0,III/IV (high-intensity prismatic),grass,12.0,118,850 nm,gated,42.01104833333981,,1,34,0,0.02,grade,True,95000182,0.04,0.038461538461538464,
+10.0,patch,,30.0,,90.0,III/IV (high-intensity prismatic),grass,12.0,119,850 nm,gated,42.03366833335167,,10,36,0,0.02,grade,True,95000183,0.04,0.29411764705882354,
+10.0,patch,,30.0,,190.0,III/IV (high-intensity prismatic),grass,12.0,120,850 nm,gated,42.16759249999692,,9,37,0,0.02,grade,True,95000184,0.04,0.2571428571428571,
+10.0,patch,,30.0,,nan,III/IV (high-intensity prismatic),grass,12.0,121,850 nm,gated,41.78204749999471,,0,40,0,0.02,grade,True,95000185,0.04,0.0,
+10.0,patch,,30.0,,250.0,III/IV (high-intensity prismatic),grass,12.0,122,850 nm,gated,41.787418333357586,,6,33,0,0.02,grade,True,95000186,0.04,0.21428571428571427,
+10.0,patch,,30.0,,260.0,III/IV (high-intensity prismatic),concrete,12.0,123,850 nm,gated,46.09867333332053,,20,31,0,0.02,grade,True,95000187,0.04,0.7407407407407407,
+10.0,patch,,30.0,,120.0,III/IV (high-intensity prismatic),concrete,12.0,124,850 nm,gated,45.60437999998612,,32,40,0,0.02,grade,True,95000188,0.04,0.8421052631578947,
+10.0,patch,,30.0,,60.0,III/IV (high-intensity prismatic),concrete,12.0,125,850 nm,gated,45.20728249999593,,21,35,0,0.02,grade,True,95000189,0.04,0.6363636363636364,
+10.0,patch,,30.0,,220.0,III/IV (high-intensity prismatic),concrete,12.0,126,850 nm,gated,47.56740749999153,,1,39,0,0.02,grade,True,95000190,0.04,0.030303030303030304,
+10.0,patch,,30.0,,50.0,III/IV (high-intensity prismatic),concrete,12.0,127,850 nm,gated,44.978438333328086,,31,43,0,0.02,grade,True,95000191,0.04,0.7560975609756098,
+10.0,patch,,30.0,,120.0,III/IV (high-intensity prismatic),concrete,12.0,128,850 nm,gated,48.156169166668406,,27,46,0,0.02,grade,True,95000192,0.04,0.6428571428571429,
+10.0,patch,,30.0,,70.0,III/IV (high-intensity prismatic),asphalt,12.0,129,850 nm,gated,49.029798333352424,,3,43,0,0.02,grade,True,95000193,0.04,0.07317073170731707,
+10.0,patch,,30.0,,320.0,III/IV (high-intensity prismatic),asphalt,12.0,130,850 nm,gated,41.375974166688444,,5,42,0,0.02,grade,True,95000194,0.04,0.16666666666666666,
+10.0,patch,,30.0,,260.0,III/IV (high-intensity prismatic),asphalt,12.0,131,850 nm,gated,46.41635916665715,,7,45,0,0.02,grade,True,95000195,0.04,0.2,
+10.0,patch,,30.0,,540.0,III/IV (high-intensity prismatic),asphalt,12.0,132,850 nm,gated,47.67601999998684,,1,40,0,0.02,grade,True,95000196,0.04,0.041666666666666664,
+10.0,patch,,30.0,,320.0,III/IV (high-intensity prismatic),asphalt,12.0,133,850 nm,gated,46.3927041666769,,8,39,0,0.02,grade,True,95000197,0.04,0.25806451612903225,
+10.0,patch,,30.0,,120.0,III/IV (high-intensity prismatic),asphalt,12.0,134,850 nm,gated,43.09593999999682,,8,39,0,0.02,grade,True,95000198,0.04,0.21621621621621623,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,135,850 nm,gated,40.68183500000183,,0,42,0,0.02,grade,True,95000199,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,136,850 nm,gated,41.207146666693006,,0,38,0,0.02,grade,True,95000200,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,137,850 nm,gated,40.71152666668544,,0,41,0,0.02,grade,True,95000201,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,138,850 nm,gated,41.582679166640446,,0,34,0,0.02,grade,True,95000202,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,139,850 nm,gated,40.80146333332474,,0,34,0,0.02,grade,True,95000203,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,9.144,140,850 nm,gated,41.70083666667779,,0,38,0,0.02,grade,True,95000204,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,141,850 nm,gated,45.88776083331444,,0,35,0,0.02,grade,True,95000205,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,142,850 nm,gated,46.744397499999955,,0,37,0,0.02,grade,True,95000206,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,143,850 nm,gated,50.213957500000106,,0,42,0,0.02,grade,True,95000207,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,144,850 nm,gated,45.507914166652576,,0,40,0,0.02,grade,True,95000208,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,145,850 nm,gated,45.177780833334204,,0,42,0,0.02,grade,True,95000209,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,9.144,146,850 nm,gated,45.607094166674266,,0,36,0,0.02,grade,True,95000210,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,147,850 nm,gated,41.179976666656636,,0,35,0,0.02,grade,True,95000211,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,148,850 nm,gated,44.42406583333044,,0,35,0,0.02,grade,True,95000212,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,149,850 nm,gated,41.96043666664385,,0,30,0,0.02,grade,True,95000213,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,150,850 nm,gated,43.66849000001215,,0,36,0,0.02,grade,True,95000214,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,151,850 nm,gated,41.450044166655665,,0,39,0,0.02,grade,True,95000215,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,9.144,152,850 nm,gated,40.97977499999009,,0,38,0,0.02,grade,True,95000216,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,153,850 nm,gated,42.47835166664421,,0,35,0,0.02,grade,True,95000217,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,154,850 nm,gated,41.75661833332924,,0,34,0,0.02,grade,True,95000218,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,155,850 nm,gated,41.79538250000405,,0,39,0,0.02,grade,True,95000219,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,156,850 nm,gated,42.49952416666929,,0,40,0,0.02,grade,True,95000220,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,157,850 nm,gated,41.31686833331211,,0,40,0,0.02,grade,True,95000221,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",grass,12.0,158,850 nm,gated,40.94959249999496,,0,38,0,0.02,grade,True,95000222,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,159,850 nm,gated,46.13801833332521,,0,40,0,0.02,grade,True,95000223,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,160,850 nm,gated,45.4910191666689,,0,40,0,0.02,grade,True,95000224,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,161,850 nm,gated,43.9344250000128,,0,39,0,0.02,grade,True,95000225,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,162,850 nm,gated,44.132404166672735,,0,35,0,0.02,grade,True,95000226,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,163,850 nm,gated,45.423092500004714,,0,36,0,0.02,grade,True,95000227,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",concrete,12.0,164,850 nm,gated,45.63957833333916,,0,34,0,0.02,grade,True,95000228,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,165,850 nm,gated,45.806104999974195,,0,31,0,0.02,grade,True,95000229,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,166,850 nm,gated,45.145144166660124,,0,36,0,0.02,grade,True,95000230,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,167,850 nm,gated,40.40808916667326,,0,41,0,0.02,grade,True,95000231,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,168,850 nm,gated,50.693710833335594,,0,36,0,0.02,grade,True,95000232,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,169,850 nm,gated,41.97932916664892,,0,29,0,0.02,grade,True,95000233,0.04,0.0,
+10.0,patch,,30.0,,nan,"I (engineering, glass bead)",asphalt,12.0,170,850 nm,gated,48.9709049999874,,0,29,0,0.02,grade,True,95000234,0.04,0.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,171,850 nm,gated,41.59135833333494,,33,35,0,0.02,size,True,95000235,0.02,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,172,850 nm,gated,40.941508333344245,,34,36,0,0.02,size,True,95000236,0.02,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,9.144,173,850 nm,gated,41.92079083334951,,33,35,0,0.02,size,True,95000237,0.02,1.0,
+10.0,patch,,30.0,,140.0,"XI (diamond grade, prismatic)",grass,9.144,174,850 nm,gated,41.83237166668429,,31,33,0,0.02,size,True,95000238,0.02,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,9.144,175,850 nm,gated,42.98943333333227,,34,36,0,0.02,size,True,95000239,0.02,1.0,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",grass,9.144,176,850 nm,gated,42.08173999998811,,34,38,0,0.02,size,True,95000240,0.02,0.9444444444444444,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,177,850 nm,gated,43.93745083334579,,35,37,0,0.02,size,True,95000241,0.02,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,178,850 nm,gated,44.1401458333227,,34,36,0,0.02,size,True,95000242,0.02,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,179,850 nm,gated,45.00850499998705,,40,42,0,0.02,size,True,95000243,0.02,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,180,850 nm,gated,45.772004166671344,,33,35,0,0.02,size,True,95000244,0.02,1.0,
+10.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",concrete,9.144,181,850 nm,gated,44.29942499997802,,27,34,0,0.02,size,True,95000245,0.02,0.8709677419354839,
+10.0,patch,,30.0,,140.0,"XI (diamond grade, prismatic)",concrete,9.144,182,850 nm,gated,45.76562666667693,,29,33,0,0.02,size,True,95000246,0.02,0.9354838709677419,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,183,850 nm,gated,41.74151333333308,,33,37,0,0.02,size,True,95000247,0.02,0.9428571428571428,
+10.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",asphalt,9.144,184,850 nm,gated,45.624270833347204,,34,36,0,0.02,size,True,95000248,0.02,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,185,850 nm,gated,41.42775499998,,36,38,0,0.02,size,True,95000249,0.02,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,186,850 nm,gated,48.989643333303924,,34,36,0,0.02,size,True,95000250,0.02,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,187,850 nm,gated,48.022774166656745,,35,37,0,0.02,size,True,95000251,0.02,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,188,850 nm,gated,41.495957500016324,,36,38,0,0.02,size,True,95000252,0.02,1.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,189,850 nm,gated,41.968839166656835,,0,32,0,0.02,size,True,95000253,0.02,0.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,190,850 nm,gated,41.954962500009664,,0,38,0,0.02,size,True,95000254,0.02,0.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,191,850 nm,gated,41.5100833333175,,0,44,0,0.02,size,True,95000255,0.02,0.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,192,850 nm,gated,40.84715499999826,,0,47,0,0.02,size,True,95000256,0.02,0.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,193,850 nm,gated,41.22888000001694,,0,44,0,0.02,size,True,95000257,0.02,0.0,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,12.0,194,850 nm,gated,41.65129999998195,,0,42,0,0.02,size,True,95000258,0.02,0.0,
+10.0,patch,,30.0,,180.0,"XI (diamond grade, prismatic)",concrete,12.0,195,850 nm,gated,46.662675000000796,,2,41,0,0.02,size,True,95000259,0.02,0.05714285714285714,
+10.0,patch,,30.0,,840.0,"XI (diamond grade, prismatic)",concrete,12.0,196,850 nm,gated,47.82156999999643,,2,39,0,0.02,size,True,95000260,0.02,0.15384615384615385,
+10.0,patch,,30.0,,320.0,"XI (diamond grade, prismatic)",concrete,12.0,197,850 nm,gated,43.46965666666923,,6,33,0,0.02,size,True,95000261,0.02,0.2222222222222222,
+10.0,patch,,30.0,,140.0,"XI (diamond grade, prismatic)",concrete,12.0,198,850 nm,gated,43.05499833335489,,3,41,0,0.02,size,True,95000262,0.02,0.08333333333333333,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,12.0,199,850 nm,gated,44.15024749999551,,0,44,0,0.02,size,True,95000263,0.02,0.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,12.0,200,850 nm,gated,45.19898333334519,,9,41,0,0.02,size,True,95000264,0.02,0.23076923076923078,
+10.0,patch,,30.0,,360.0,"XI (diamond grade, prismatic)",asphalt,12.0,201,850 nm,gated,40.71921499999007,,3,34,0,0.02,size,True,95000265,0.02,0.12,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,202,850 nm,gated,40.65928416666793,,10,36,0,0.02,size,True,95000266,0.02,0.30303030303030304,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,203,850 nm,gated,42.57600166668757,,3,39,0,0.02,size,True,95000267,0.02,0.08108108108108109,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,12.0,204,850 nm,gated,47.1339858333522,,6,40,0,0.02,size,True,95000268,0.02,0.15789473684210525,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,12.0,205,850 nm,gated,45.70394416665901,,6,38,0,0.02,size,True,95000269,0.02,0.17142857142857143,
+10.0,patch,,30.0,,290.0,"XI (diamond grade, prismatic)",asphalt,12.0,206,850 nm,gated,43.70296500001132,,6,40,0,0.02,size,True,95000270,0.02,0.1935483870967742,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,207,630 nm red,gated,40.53743833334617,,39,41,0,0.02,illum,True,95000271,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",grass,9.144,208,630 nm red,gated,42.195603333342056,,39,41,0,0.02,illum,True,95000272,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",grass,9.144,209,630 nm red,gated,41.95861916665914,,32,34,0,0.02,illum,True,95000273,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,210,630 nm red,gated,43.15286416667732,,32,34,0,0.02,illum,True,95000274,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,211,630 nm red,gated,42.1395683333382,,38,40,0,0.02,illum,True,95000275,0.04,1.0,
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,9.144,212,630 nm red,gated,41.354671666673916,,33,35,0,0.02,illum,True,95000276,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,213,630 nm red,gated,44.89549083333865,,33,35,0,0.02,illum,True,95000277,0.04,1.0,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",concrete,9.144,214,630 nm red,gated,47.74970583333319,,32,34,0,0.02,illum,True,95000278,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,215,630 nm red,gated,45.666128333323286,,32,34,0,0.02,illum,True,95000279,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,216,630 nm red,gated,46.34461416665848,,36,38,0,0.02,illum,True,95000280,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,217,630 nm red,gated,46.56098250000772,,36,40,0,0.02,illum,True,95000281,0.04,0.9473684210526315,
+10.0,patch,,30.0,,120.0,"XI (diamond grade, prismatic)",concrete,9.144,218,630 nm red,gated,45.311199166674974,,31,33,0,0.02,illum,True,95000282,0.04,1.0,
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,9.144,219,630 nm red,gated,47.56330666668873,,32,34,0,0.02,illum,True,95000283,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,220,630 nm red,gated,42.53461750001103,,39,41,0,0.02,illum,True,95000284,0.04,1.0,
+10.0,patch,,30.0,,150.0,"XI (diamond grade, prismatic)",asphalt,9.144,221,630 nm red,gated,42.04411833331202,,32,34,0,0.02,illum,True,95000285,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,222,630 nm red,gated,45.674495000002935,,39,41,0,0.02,illum,True,95000286,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,223,630 nm red,gated,45.181493333348044,,43,45,0,0.02,illum,True,95000287,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,224,630 nm red,gated,41.959028333349124,,42,46,0,0.02,illum,True,95000288,0.04,0.9545454545454546,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,225,white,gated,42.54775666665106,,39,41,0,0.02,illum,True,95000289,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,226,white,gated,42.96540666664441,,36,38,0,0.02,illum,True,95000290,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,227,white,gated,41.033005000008416,,42,44,0,0.02,illum,True,95000291,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,228,white,gated,42.54684999999275,,37,39,0,0.02,illum,True,95000292,0.04,1.0,
+10.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",grass,9.144,229,white,gated,41.70292666667592,,37,39,0,0.02,illum,True,95000293,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,230,white,gated,42.70485083334279,,40,42,0,0.02,illum,True,95000294,0.04,1.0,
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,231,white,gated,45.4066975000084,,39,41,0,0.02,illum,True,95000295,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,232,white,gated,44.13880499999626,,39,41,0,0.02,illum,True,95000296,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,233,white,gated,46.90717166668037,,37,39,0,0.02,illum,True,95000297,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,9.144,234,white,gated,45.94032416665262,,33,35,0,0.02,illum,True,95000298,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,235,white,gated,43.79527666666642,,31,33,0,0.02,illum,True,95000299,0.04,1.0,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,236,white,gated,46.886596666657475,,36,38,0,0.02,illum,True,95000300,0.04,1.0,
+10.0,patch,,30.0,,170.0,"XI (diamond grade, prismatic)",asphalt,9.144,237,white,gated,49.506352500005356,,32,34,0,0.02,illum,True,95000301,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,238,white,gated,42.18830416666606,,39,41,0,0.02,illum,True,95000302,0.04,1.0,
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,239,white,gated,45.87018166666894,,44,46,0,0.02,illum,True,95000303,0.04,1.0,
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,240,white,gated,48.74281916666708,,43,45,0,0.02,illum,True,95000304,0.04,1.0,
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,241,white,gated,42.919575833335934,,40,46,0,0.02,illum,True,95000305,0.04,0.9090909090909091,
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,242,white,gated,49.813613333329464,,37,39,0,0.02,illum,True,95000306,0.04,1.0,
+3.0,patch,,20.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,243,850 nm,gated,42.56163749999663,,39,41,0,0.02,beam,True,95000307,0.04,1.0,
+3.0,patch,,20.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,244,850 nm,gated,43.201201666670386,,39,41,0,0.02,beam,True,95000308,0.04,1.0,
+3.0,patch,,20.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,245,850 nm,gated,42.38008249997923,,35,37,0,0.02,beam,True,95000309,0.04,1.0,
+3.0,patch,,20.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,246,850 nm,gated,42.512503333333974,,35,38,0,0.02,beam,True,95000310,0.04,0.9722222222222222,
+3.0,patch,,20.0,,70.0,"XI (diamond grade, prismatic)",grass,9.144,247,850 nm,gated,41.440562500004795,,44,46,0,0.02,beam,True,95000311,0.04,1.0,
+3.0,patch,,20.0,,50.0,"XI (diamond grade, prismatic)",grass,9.144,248,850 nm,gated,41.50240916666613,,45,47,0,0.02,beam,True,95000312,0.04,1.0,
+3.0,patch,,20.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,249,850 nm,gated,49.8772175000037,,23,41,0,0.02,beam,True,95000313,0.04,0.5897435897435898,
+3.0,patch,,20.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,250,850 nm,gated,46.2258716666535,,35,37,0,0.02,beam,True,95000314,0.04,1.0,
+3.0,patch,,20.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,251,850 nm,gated,45.5842316666652,,41,43,0,0.02,beam,True,95000315,0.04,1.0,
+3.0,patch,,20.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,252,850 nm,gated,47.72514333332462,,41,43,0,0.02,beam,True,95000316,0.04,1.0,
+3.0,patch,,20.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,253,850 nm,gated,45.15950666667171,,44,46,0,0.02,beam,True,95000317,0.04,1.0,
+3.0,patch,,20.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,254,850 nm,gated,45.19702583332522,,39,43,0,0.02,beam,True,95000318,0.04,0.9512195121951219,
+3.0,patch,,20.0,,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,255,850 nm,gated,43.091655833359255,,44,46,0,0.02,beam,True,95000319,0.04,1.0,
+3.0,patch,,20.0,,170.0,"XI (diamond grade, prismatic)",asphalt,9.144,0,850 nm,gated,45.50364583331733,,40,42,0,0.02,beam,True,95000320,0.04,1.0,
+3.0,patch,,20.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,1,850 nm,gated,45.30515250001675,,45,47,0,0.02,beam,True,95000321,0.04,1.0,
+3.0,patch,,20.0,,110.0,"XI (diamond grade, prismatic)",asphalt,9.144,2,850 nm,gated,50.216978333325336,,36,38,0,0.02,beam,True,95000322,0.04,1.0,
+3.0,patch,,20.0,,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,3,850 nm,gated,41.34233499999027,,40,42,0,0.02,beam,True,95000323,0.04,1.0,
+3.0,patch,,20.0,,110.0,"XI (diamond grade, prismatic)",asphalt,9.144,4,850 nm,gated,41.98681416667872,,39,41,0,0.02,beam,True,95000324,0.04,1.0,
+10.0,ground,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,9.144,5,850 nm,gated,41.77675000000818,,36,38,0,0.02,exposure,True,95000325,0.04,1.0,
+10.0,ground,,30.0,,180.0,"XI (diamond grade, prismatic)",grass,9.144,6,850 nm,gated,42.19231749999987,,35,37,0,0.02,exposure,True,95000326,0.04,1.0,
+10.0,ground,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,7,850 nm,gated,43.376407499999914,,44,46,0,0.02,exposure,True,95000327,0.04,1.0,
+10.0,ground,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,8,850 nm,gated,42.44437250002496,,38,40,0,0.02,exposure,True,95000328,0.04,1.0,
+10.0,ground,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,9,850 nm,gated,42.36446083335371,,34,36,0,0.02,exposure,True,95000329,0.04,1.0,
+10.0,ground,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,10,850 nm,gated,42.50603416667218,,31,33,0,0.02,exposure,True,95000330,0.04,1.0,
+10.0,ground,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,11,850 nm,gated,47.22088666667332,,38,40,0,0.02,exposure,True,95000331,0.04,1.0,
+10.0,ground,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,12,850 nm,gated,44.91732749999452,,37,41,0,0.02,exposure,True,95000332,0.04,0.9487179487179487,
+10.0,ground,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,13,850 nm,gated,46.64621666667396,,38,40,0,0.02,exposure,True,95000333,0.04,1.0,
+10.0,ground,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,14,850 nm,gated,47.74817499998486,,34,37,0,0.02,exposure,True,95000334,0.04,0.9714285714285714,
+10.0,ground,,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,15,850 nm,gated,45.386711666681855,,40,42,0,0.02,exposure,True,95000335,0.04,1.0,
+10.0,ground,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,16,850 nm,gated,47.15399916664561,,39,41,0,0.02,exposure,True,95000336,0.04,1.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,17,850 nm,gated,45.81685916664355,,0,37,0,0.02,exposure,True,95000337,0.04,0.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,18,850 nm,gated,44.87599166665556,,0,34,0,0.02,exposure,True,95000338,0.04,0.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,19,850 nm,gated,44.21410916665991,,0,40,0,0.02,exposure,True,95000339,0.04,0.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,20,850 nm,gated,47.73441916668162,,0,35,0,0.02,exposure,True,95000340,0.04,0.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,21,850 nm,gated,43.68765416669097,,0,35,0,0.02,exposure,True,95000341,0.04,0.0,
+10.0,ground,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,22,850 nm,gated,50.805020833316426,,0,35,0,0.02,exposure,True,95000342,0.04,0.0,
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,23,850 nm,gated,46.50584833331474,,0,35,0,0.02,stress,True,95000343,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,24,850 nm,gated,46.754858333345815,,0,40,0,0.02,stress,True,95000344,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,25,850 nm,gated,46.94731500000368,,0,40,0,0.02,stress,True,95000345,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,26,850 nm,gated,46.748901666675614,,0,35,0,0.02,stress,True,95000346,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,27,850 nm,gated,48.48230750000463,,0,33,0,0.02,stress,True,95000347,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,28,850 nm,gated,48.079900833333035,,0,41,0,0.02,stress,True,95000348,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,29,850 nm,gated,46.384675833329915,,0,32,0,0.02,stress,True,95000349,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,30,850 nm,gated,45.60637583332815,,0,37,0,0.02,stress,True,95000350,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,31,850 nm,gated,47.92028416668472,,0,43,0,0.02,stress,True,95000351,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,32,850 nm,gated,46.714624166664485,,0,41,0,0.02,stress,True,95000352,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,33,850 nm,gated,45.94227999999324,,0,34,0,0.02,stress,True,95000353,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,34,850 nm,gated,46.93735999999262,,0,36,0,0.02,stress,True,95000354,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,35,850 nm,gated,41.416395000002616,,0,38,0,0.02,stress,True,95000355,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,36,850 nm,gated,40.646477499982815,,0,35,0,0.02,stress,True,95000356,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,37,850 nm,gated,42.97168333332593,,0,33,0,0.02,stress,True,95000357,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,38,850 nm,gated,41.69218999998824,,0,36,0,0.02,stress,True,95000358,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,39,850 nm,gated,43.81174333332941,,0,37,0,0.02,stress,True,95000359,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,40,850 nm,gated,42.55419249999856,,0,36,0,0.02,stress,True,95000360,0.04,0.0,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,41,850 nm,gated,45.00806583334148,,0,35,0,0.02,stress,False,95000361,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,42,850 nm,gated,46.048304166682406,,0,31,0,0.02,stress,False,95000362,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,43,850 nm,gated,43.92132916667227,,0,28,0,0.02,stress,False,95000363,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,44,850 nm,gated,44.57372166665058,,0,34,0,0.02,stress,False,95000364,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,45,850 nm,gated,44.2548808333413,,0,31,0,0.02,stress,False,95000365,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,46,850 nm,gated,44.417489166668624,,0,37,0,0.02,stress,False,95000366,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,47,850 nm,gated,44.263140833330304,,0,41,0,0.02,stress,False,95000367,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,48,850 nm,gated,43.905311666640046,,0,40,0,0.02,stress,False,95000368,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,49,850 nm,gated,43.310698333334585,,0,39,0,0.02,stress,False,95000369,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,50,850 nm,gated,43.11398500000602,,0,35,0,0.02,stress,False,95000370,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,51,850 nm,gated,43.14436333334015,,0,32,0,0.02,stress,False,95000371,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,52,850 nm,gated,42.96706250000474,,0,34,0,0.02,stress,False,95000372,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,53,850 nm,gated,38.89750833335105,,0,28,0,0.02,stress,False,95000373,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,54,850 nm,gated,40.18085999999433,,0,33,0,0.02,stress,False,95000374,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,55,850 nm,gated,40.00078166667057,,0,39,0,0.02,stress,False,95000375,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,56,850 nm,gated,39.18285249998613,,0,40,0,0.02,stress,False,95000376,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,57,850 nm,gated,40.9911783333276,,0,37,0,0.02,stress,False,95000377,0.04,nan,sun
+10.0,patch,5.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,58,850 nm,gated,39.34278666665705,,0,35,0,0.02,stress,False,95000378,0.04,nan,sun
+10.0,patch,15.0,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,59,850 nm,gated,41.90896333332906,,38,40,0,0.02,stress,True,95000379,0.04,1.0,sun
+10.0,patch,15.0,30.0,,70.0,"XI (diamond grade, prismatic)",grass,9.144,60,850 nm,gated,42.18999416668036,,36,38,0,0.02,stress,True,95000380,0.04,1.0,sun
+10.0,patch,15.0,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,61,850 nm,gated,41.56179666667109,,38,40,0,0.02,stress,True,95000381,0.04,1.0,sun
+10.0,patch,15.0,30.0,,130.0,"XI (diamond grade, prismatic)",grass,9.144,62,850 nm,gated,41.94620333334266,,37,39,0,0.02,stress,True,95000382,0.04,1.0,sun
+10.0,patch,15.0,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,63,850 nm,gated,41.91307083334929,,40,42,0,0.02,stress,True,95000383,0.04,1.0,sun
+10.0,patch,15.0,30.0,,240.0,"XI (diamond grade, prismatic)",grass,9.144,64,850 nm,gated,42.16692999998486,,29,36,0,0.02,stress,True,95000384,0.04,0.90625,sun
+10.0,patch,15.0,30.0,,200.0,"XI (diamond grade, prismatic)",concrete,9.144,65,850 nm,gated,43.347466666667366,,29,31,0,0.02,stress,True,95000385,0.04,1.0,sun
+10.0,patch,15.0,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,66,850 nm,gated,41.43697749999168,,29,35,0,0.02,stress,True,95000386,0.04,0.8787878787878788,sun
+10.0,patch,15.0,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,67,850 nm,gated,43.30032583332771,,22,39,0,0.02,stress,True,95000387,0.04,0.5945945945945946,sun
+10.0,patch,15.0,30.0,,70.0,"XI (diamond grade, prismatic)",concrete,9.144,68,850 nm,gated,42.868237500018346,,33,37,0,0.02,stress,True,95000388,0.04,0.9428571428571428,sun
+10.0,patch,15.0,30.0,,150.0,"XI (diamond grade, prismatic)",concrete,9.144,69,850 nm,gated,43.84095166666763,,32,34,0,0.02,stress,True,95000389,0.04,1.0,sun
+10.0,patch,15.0,30.0,,210.0,"XI (diamond grade, prismatic)",concrete,9.144,70,850 nm,gated,43.86705416663972,,15,35,0,0.02,stress,True,95000390,0.04,0.5,sun
+10.0,patch,15.0,30.0,,290.0,"XI (diamond grade, prismatic)",asphalt,9.144,71,850 nm,gated,47.06046916668735,,15,33,0,0.02,stress,True,95000391,0.04,0.5769230769230769,sun
+10.0,patch,15.0,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,72,850 nm,gated,49.70117583331254,,28,36,0,0.02,stress,True,95000392,0.04,0.8235294117647058,sun
+10.0,patch,15.0,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,73,850 nm,gated,51.49657666667432,,24,34,0,0.02,stress,True,95000393,0.04,0.75,sun
+10.0,patch,15.0,30.0,,160.0,"XI (diamond grade, prismatic)",asphalt,9.144,74,850 nm,gated,50.02538499999597,,23,29,0,0.02,stress,True,95000394,0.04,0.8518518518518519,sun
+10.0,patch,15.0,30.0,,210.0,"XI (diamond grade, prismatic)",asphalt,9.144,75,850 nm,gated,47.63175333334099,,18,29,0,0.02,stress,True,95000395,0.04,0.6923076923076923,sun
+10.0,patch,15.0,30.0,,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,76,850 nm,gated,51.998453333332385,,34,37,0,0.02,stress,True,95000396,0.04,0.9714285714285714,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,77,850 nm,gated,41.59568583333263,,0,28,0,0.02,stress,False,95000397,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,78,850 nm,gated,41.0559983333466,,0,32,0,0.02,stress,False,95000398,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,79,850 nm,gated,41.716376666681754,,0,42,0,0.02,stress,False,95000399,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,80,850 nm,gated,41.90517666665983,,0,34,0,0.02,stress,False,95000400,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,81,850 nm,gated,39.817853333321786,,0,35,0,0.02,stress,False,95000401,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,82,850 nm,gated,40.28665916666796,,0,28,0,0.02,stress,False,95000402,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,83,850 nm,gated,40.60989250001512,,0,28,0,0.02,stress,False,95000403,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,84,850 nm,gated,40.39287499999773,,0,31,0,0.02,stress,False,95000404,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,85,850 nm,gated,41.44729333332483,,0,25,0,0.02,stress,False,95000405,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,86,850 nm,gated,39.510413333330995,,0,28,0,0.02,stress,False,95000406,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,87,850 nm,gated,40.334696666650416,,0,33,0,0.02,stress,False,95000407,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,88,850 nm,gated,41.19948416667588,,0,36,0,0.02,stress,False,95000408,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,89,850 nm,gated,49.30284333331656,,0,31,0,0.02,stress,False,95000409,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,90,850 nm,gated,47.75710666666176,,0,28,0,0.02,stress,False,95000410,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,91,850 nm,gated,48.60071083333727,,0,35,0,0.02,stress,False,95000411,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,92,850 nm,gated,47.541481666667096,,0,37,0,0.02,stress,False,95000412,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,93,850 nm,gated,49.866472499979864,,0,36,0,0.02,stress,False,95000413,0.04,nan,sun
+10.0,patch,15.0,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,94,850 nm,gated,50.36199166664422,,0,35,0,0.02,stress,False,95000414,0.04,nan,sun
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,95,850 nm,gated,43.28615166665865,,28,32,0,0.02,stress,True,95000415,0.04,0.9333333333333333,water
+10.0,patch,,30.0,,70.0,"XI (diamond grade, prismatic)",grass,9.144,96,850 nm,gated,45.246425833314184,,39,43,0,0.02,stress,True,95000416,0.04,0.9512195121951219,water
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",grass,9.144,97,850 nm,gated,46.27372416665215,,27,38,0,0.02,stress,True,95000417,0.04,0.75,water
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",grass,9.144,98,850 nm,gated,43.60120833331772,,33,36,0,0.02,stress,True,95000418,0.04,1.0,water
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",grass,9.144,99,850 nm,gated,44.434648333329584,,32,36,0,0.02,stress,True,95000419,0.04,0.9411764705882353,water
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,100,850 nm,gated,44.95266833331092,,33,35,0,0.02,stress,True,95000420,0.04,1.0,water
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",concrete,9.144,101,850 nm,gated,48.35532916667944,,25,32,0,0.02,stress,True,95000421,0.04,0.8333333333333334,water
+10.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",concrete,9.144,102,850 nm,gated,49.624440833334425,,25,35,0,0.02,stress,True,95000422,0.04,0.7575757575757576,water
+10.0,patch,,30.0,,60.0,"XI (diamond grade, prismatic)",concrete,9.144,103,850 nm,gated,49.97540833334521,,18,38,0,0.02,stress,True,95000423,0.04,0.5,water
+10.0,patch,,30.0,,250.0,"XI (diamond grade, prismatic)",concrete,9.144,104,850 nm,gated,49.21451416666969,,10,33,0,0.02,stress,True,95000424,0.04,0.35714285714285715,water
+10.0,patch,,30.0,,170.0,"XI (diamond grade, prismatic)",concrete,9.144,105,850 nm,gated,49.293250833337275,,24,30,0,0.02,stress,True,95000425,0.04,0.9230769230769231,water
+10.0,patch,,30.0,,180.0,"XI (diamond grade, prismatic)",concrete,9.144,106,850 nm,gated,48.525658333316336,,26,29,0,0.02,stress,True,95000426,0.04,0.9629629629629629,water
+10.0,patch,,30.0,,320.0,"XI (diamond grade, prismatic)",asphalt,9.144,107,850 nm,gated,44.51717083332672,,17,33,0,0.02,stress,True,95000427,0.04,0.6538461538461539,water
+10.0,patch,,30.0,,180.0,"XI (diamond grade, prismatic)",asphalt,9.144,108,850 nm,gated,43.80531583331807,,26,32,0,0.02,stress,True,95000428,0.04,0.8666666666666667,water
+10.0,patch,,30.0,,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,109,850 nm,gated,49.16396833332328,,32,34,0,0.02,stress,True,95000429,0.04,1.0,water
+10.0,patch,,30.0,,160.0,"XI (diamond grade, prismatic)",asphalt,9.144,110,850 nm,gated,48.35779833332102,,30,33,0,0.02,stress,True,95000430,0.04,0.967741935483871,water
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,9.144,111,850 nm,gated,43.60937750000934,,34,36,0,0.02,stress,True,95000431,0.04,1.0,water
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",asphalt,9.144,112,850 nm,gated,51.407561666686284,,35,41,0,0.02,stress,True,95000432,0.04,0.8974358974358975,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,113,850 nm,gated,42.53126000000217,,0,37,0,0.02,stress,False,95000433,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,114,850 nm,gated,42.935832500006654,,0,32,0,0.02,stress,False,95000434,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,115,850 nm,gated,42.509381666665526,,0,40,0,0.02,stress,False,95000435,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,116,850 nm,gated,43.3597633333496,,0,34,0,0.02,stress,False,95000436,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,117,850 nm,gated,42.32408499998807,,0,36,0,0.02,stress,False,95000437,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,118,850 nm,gated,41.663114999998164,,0,35,0,0.02,stress,False,95000438,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,119,850 nm,gated,44.90387916663773,,0,34,0,0.02,stress,False,95000439,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,120,850 nm,gated,46.7944525000045,,0,41,0,0.02,stress,False,95000440,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,121,850 nm,gated,47.578249999999876,,0,42,0,0.02,stress,False,95000441,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,122,850 nm,gated,47.6405424999939,,0,37,0,0.02,stress,False,95000442,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,123,850 nm,gated,46.660447500016744,,0,36,0,0.02,stress,False,95000443,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,124,850 nm,gated,46.08292333332429,,0,42,0,0.02,stress,False,95000444,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,125,850 nm,gated,45.314935833327276,,0,35,0,0.02,stress,False,95000445,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,126,850 nm,gated,41.30339666665653,,0,42,0,0.02,stress,False,95000446,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,127,850 nm,gated,45.433856666689586,,0,44,0,0.02,stress,False,95000447,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,128,850 nm,gated,49.69788166666452,,0,44,0,0.02,stress,False,95000448,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,129,850 nm,gated,45.802674166649616,,0,42,0,0.02,stress,False,95000449,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,130,850 nm,gated,41.49323749998075,,0,42,0,0.02,stress,False,95000450,0.04,nan,water
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,131,850 nm,gated,45.326958333347044,,0,45,0,0.02,stress,True,95000451,0.04,0.0,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,132,850 nm,gated,44.78942166667063,,0,39,0,0.02,stress,True,95000452,0.04,0.0,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,133,850 nm,gated,44.65111999998044,,0,39,0,0.02,stress,True,95000453,0.04,0.0,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,134,850 nm,gated,44.1259933333337,,0,42,0,0.02,stress,True,95000454,0.04,0.0,retro
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",grass,9.144,135,850 nm,gated,45.65858416666136,,39,41,0,0.02,stress,True,95000455,0.04,1.0,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,136,850 nm,gated,44.268539999999724,,0,40,0,0.02,stress,True,95000456,0.04,0.0,retro
+10.0,patch,,30.0,,780.0,"XI (diamond grade, prismatic)",concrete,9.144,137,850 nm,gated,49.601071666681186,,13,38,0,0.02,stress,True,95000457,0.04,1.0,retro
+10.0,patch,,30.0,,380.0,"XI (diamond grade, prismatic)",concrete,9.144,138,850 nm,gated,49.57380416666032,,16,33,0,0.02,stress,True,95000458,0.04,0.7272727272727273,retro
+10.0,patch,,30.0,,170.0,"XI (diamond grade, prismatic)",concrete,9.144,139,850 nm,gated,50.90343333331475,,18,35,0,0.02,stress,True,95000459,0.04,0.5625,retro
+10.0,patch,,30.0,,80.0,"XI (diamond grade, prismatic)",concrete,9.144,140,850 nm,gated,49.85693500002526,,25,38,0,0.02,stress,True,95000460,0.04,0.6944444444444444,retro
+10.0,patch,,30.0,,280.0,"XI (diamond grade, prismatic)",concrete,9.144,141,850 nm,gated,46.72080416667086,,20,32,0,0.02,stress,True,95000461,0.04,0.7407407407407407,retro
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",concrete,9.144,142,850 nm,gated,48.51668499998899,,8,38,0,0.02,stress,True,95000462,0.04,0.2222222222222222,retro
+10.0,patch,,30.0,,420.0,"XI (diamond grade, prismatic)",asphalt,9.144,143,850 nm,gated,44.92371333335541,,28,42,0,0.02,stress,True,95000463,0.04,1.0,retro
+10.0,patch,,30.0,,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,144,850 nm,gated,52.14818666666664,,36,38,0,0.02,stress,True,95000464,0.04,1.0,retro
+10.0,patch,,30.0,,110.0,"XI (diamond grade, prismatic)",asphalt,9.144,145,850 nm,gated,46.105149166669435,,29,39,0,0.02,stress,True,95000465,0.04,0.7837837837837838,retro
+10.0,patch,,30.0,,870.0,"XI (diamond grade, prismatic)",asphalt,9.144,146,850 nm,gated,48.867730000013886,,2,35,0,0.02,stress,True,95000466,0.04,0.2,retro
+10.0,patch,,30.0,,100.0,"XI (diamond grade, prismatic)",asphalt,9.144,147,850 nm,gated,47.84898666666777,,34,36,0,0.02,stress,True,95000467,0.04,1.0,retro
+10.0,patch,,30.0,,130.0,"XI (diamond grade, prismatic)",asphalt,9.144,148,850 nm,gated,44.262674166657234,,33,35,0,0.02,stress,True,95000468,0.04,1.0,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,149,850 nm,gated,44.08494666668048,,0,29,0,0.02,stress,False,95000469,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,150,850 nm,gated,41.34546250000616,,0,35,0,0.02,stress,False,95000470,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,151,850 nm,gated,42.45431166667307,,0,39,0,0.02,stress,False,95000471,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,152,850 nm,gated,43.60245500001838,,0,40,0,0.02,stress,False,95000472,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,153,850 nm,gated,42.5889041666475,,0,36,0,0.02,stress,False,95000473,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,154,850 nm,gated,42.776839999987715,,0,34,0,0.02,stress,False,95000474,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,155,850 nm,gated,46.902190833346445,,0,39,0,0.02,stress,False,95000475,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,156,850 nm,gated,44.046811666673115,,0,41,0,0.02,stress,False,95000476,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,157,850 nm,gated,46.62173916664566,,0,39,0,0.02,stress,False,95000477,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,158,850 nm,gated,45.642643333333886,,0,41,0,0.02,stress,False,95000478,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,159,850 nm,gated,47.22705333333579,,0,39,0,0.02,stress,False,95000479,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,160,850 nm,gated,46.39665166666115,,0,43,0,0.02,stress,False,95000480,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,161,850 nm,gated,41.3289141666913,,0,41,0,0.02,stress,False,95000481,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,162,850 nm,gated,49.27820500000356,,0,34,0,0.02,stress,False,95000482,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,163,850 nm,gated,41.77693499999199,,0,33,0,0.02,stress,False,95000483,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,164,850 nm,gated,50.73618083333713,,0,34,0,0.02,stress,False,95000484,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,165,850 nm,gated,52.469936666663365,,0,31,0,0.02,stress,False,95000485,0.04,nan,retro
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,166,850 nm,gated,47.05794749997949,,0,35,0,0.02,stress,False,95000486,0.04,nan,retro
+10.0,patch,,30.0,0.5,60.0,"XI (diamond grade, prismatic)",grass,9.144,167,850 nm,gated,41.55479583332635,,32,38,0,0.02,stress,True,95000487,0.04,0.8888888888888888,dirt
+10.0,patch,,30.0,0.5,110.0,"XI (diamond grade, prismatic)",grass,9.144,168,850 nm,gated,41.33525750000141,,33,35,0,0.02,stress,True,95000488,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,100.0,"XI (diamond grade, prismatic)",grass,9.144,169,850 nm,gated,40.730797499994274,,26,28,0,0.02,stress,True,95000489,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,100.0,"XI (diamond grade, prismatic)",grass,9.144,170,850 nm,gated,41.28205666668995,,29,31,0,0.02,stress,True,95000490,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,90.0,"XI (diamond grade, prismatic)",grass,9.144,171,850 nm,gated,42.15249749998596,,34,36,0,0.02,stress,True,95000491,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,50.0,"XI (diamond grade, prismatic)",grass,9.144,172,850 nm,gated,41.35329166665542,,33,35,0,0.02,stress,True,95000492,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,90.0,"XI (diamond grade, prismatic)",concrete,9.144,173,850 nm,gated,45.58215999998841,,28,34,0,0.02,stress,True,95000493,0.04,0.875,dirt
+10.0,patch,,30.0,0.5,100.0,"XI (diamond grade, prismatic)",concrete,9.144,174,850 nm,gated,45.44394666666752,,31,35,0,0.02,stress,True,95000494,0.04,0.9393939393939394,dirt
+10.0,patch,,30.0,0.5,160.0,"XI (diamond grade, prismatic)",concrete,9.144,175,850 nm,gated,45.65587833333969,,31,33,0,0.02,stress,True,95000495,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,70.0,"XI (diamond grade, prismatic)",concrete,9.144,176,850 nm,gated,46.46447333334436,,38,42,0,0.02,stress,True,95000496,0.04,0.95,dirt
+10.0,patch,,30.0,0.5,70.0,"XI (diamond grade, prismatic)",concrete,9.144,177,850 nm,gated,47.253398333335404,,30,37,0,0.02,stress,True,95000497,0.04,0.8571428571428571,dirt
+10.0,patch,,30.0,0.5,60.0,"XI (diamond grade, prismatic)",concrete,9.144,178,850 nm,gated,46.61495666665966,,33,35,0,0.02,stress,True,95000498,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,70.0,"XI (diamond grade, prismatic)",asphalt,9.144,179,850 nm,gated,41.40433500000048,,40,42,0,0.02,stress,True,95000499,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,60.0,"XI (diamond grade, prismatic)",asphalt,9.144,180,850 nm,gated,41.54571166667059,,27,34,0,0.02,stress,True,95000500,0.04,0.84375,dirt
+10.0,patch,,30.0,0.5,100.0,"XI (diamond grade, prismatic)",asphalt,9.144,181,850 nm,gated,40.619549166664605,,23,34,0,0.02,stress,True,95000501,0.04,0.7419354838709677,dirt
+10.0,patch,,30.0,0.5,90.0,"XI (diamond grade, prismatic)",asphalt,9.144,182,850 nm,gated,41.359569166676614,,32,34,0,0.02,stress,True,95000502,0.04,1.0,dirt
+10.0,patch,,30.0,0.5,320.0,"XI (diamond grade, prismatic)",asphalt,9.144,183,850 nm,gated,42.02022500000263,,14,33,0,0.02,stress,True,95000503,0.04,0.5384615384615384,dirt
+10.0,patch,,30.0,0.5,50.0,"XI (diamond grade, prismatic)",asphalt,9.144,184,850 nm,gated,41.94863083333379,,38,40,0,0.02,stress,True,95000504,0.04,1.0,dirt
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,185,850 nm,gated,41.12629166666011,,0,38,0,0.02,empty,False,95000505,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,186,850 nm,gated,45.9213800000119,,0,36,0,0.02,empty,False,95000506,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,187,850 nm,gated,43.66479749999902,,0,37,0,0.02,empty,False,95000507,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,188,850 nm,gated,45.430708333333314,,0,42,0,0.02,empty,False,95000508,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,189,850 nm,gated,44.59529250001045,,0,37,0,0.02,empty,False,95000509,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",grass,9.144,190,850 nm,gated,44.61075916666838,,0,42,0,0.02,empty,False,95000510,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,191,850 nm,gated,45.39265750002718,,0,44,0,0.02,empty,False,95000511,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,192,850 nm,gated,46.34273666667165,,0,44,0,0.02,empty,False,95000512,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,193,850 nm,gated,44.863144166689985,,0,43,0,0.02,empty,False,95000513,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,194,850 nm,gated,44.33869166665924,,0,42,0,0.02,empty,False,95000514,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,195,850 nm,gated,46.54705166667554,,0,38,0,0.02,empty,False,95000515,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",concrete,9.144,196,850 nm,gated,45.85447249998348,,0,38,0,0.02,empty,False,95000516,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,197,850 nm,gated,42.19464749997618,,0,33,0,0.02,empty,False,95000517,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,198,850 nm,gated,44.798800833329246,,0,38,0,0.02,empty,False,95000518,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,199,850 nm,gated,41.527899999982765,,0,45,0,0.02,empty,False,95000519,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,200,850 nm,gated,41.94953249998434,,0,39,0,0.02,empty,False,95000520,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,201,850 nm,gated,48.579961666655436,,0,36,0,0.02,empty,False,95000521,0.04,nan,
+10.0,patch,,30.0,,nan,"XI (diamond grade, prismatic)",asphalt,9.144,202,850 nm,gated,41.912538333326665,,0,36,0,0.02,empty,False,95000522,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,203,850 nm,continuous,19.249180833351904,120,120,,0,0.02,continuous,True,95000523,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,204,850 nm,continuous,19.54345916665261,120,120,,0,0.02,continuous,True,95000524,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,205,850 nm,continuous,19.278408333351155,120,120,,0,0.02,continuous,True,95000525,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,206,850 nm,continuous,20.18644999998287,120,120,,0,0.02,continuous,True,95000526,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,207,850 nm,continuous,20.046081666653965,120,120,,0,0.02,continuous,True,95000527,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,208,850 nm,continuous,19.679466666669516,120,120,,0,0.02,continuous,True,95000528,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,209,850 nm,continuous,24.675972500002292,120,120,,0,0.02,continuous,True,95000529,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,210,850 nm,continuous,25.017525833330485,120,120,,0,0.02,continuous,True,95000530,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,211,850 nm,continuous,25.598506666665344,120,120,,0,0.02,continuous,True,95000531,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,212,850 nm,continuous,25.193964999986445,120,120,,0,0.02,continuous,True,95000532,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,213,850 nm,continuous,24.779017499986367,120,120,,0,0.02,continuous,True,95000533,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,214,850 nm,continuous,25.00139416664145,120,120,,0,0.02,continuous,True,95000534,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,215,850 nm,continuous,20.811112499995943,120,120,,0,0.02,continuous,True,95000535,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,216,850 nm,continuous,18.796515833340283,120,120,,0,0.02,continuous,True,95000536,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,217,850 nm,continuous,21.363603333338688,120,120,,0,0.02,continuous,True,95000537,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,218,850 nm,continuous,19.00634833333849,120,120,,0,0.02,continuous,True,95000538,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,219,850 nm,continuous,17.34428750002432,120,120,,0,0.02,continuous,True,95000539,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,220,850 nm,continuous,21.08455249999679,120,120,,0,0.02,continuous,True,95000540,0.04,1.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,221,850 nm,continuous,49.271787500007726,120,0,,0,0.02,continuous,True,95000541,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,222,850 nm,continuous,48.269422500015935,120,0,,0,0.02,continuous,True,95000542,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,223,850 nm,continuous,48.4007258333501,120,0,,0,0.02,continuous,True,95000543,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,224,850 nm,continuous,48.473075833317125,120,0,,0,0.02,continuous,True,95000544,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,225,850 nm,continuous,48.902292499982046,120,0,,0,0.02,continuous,True,95000545,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,226,850 nm,continuous,48.880821666656026,120,0,,0,0.02,continuous,True,95000546,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,227,850 nm,continuous,45.53711499999432,120,0,,0,0.02,continuous,True,95000547,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,228,850 nm,continuous,47.81242250001014,120,0,,0,0.02,continuous,True,95000548,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,229,850 nm,continuous,45.89170666664965,120,0,,0,0.02,continuous,True,95000549,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,230,850 nm,continuous,45.61831583332605,120,0,,0,0.02,continuous,True,95000550,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,231,850 nm,continuous,48.13250750000103,120,0,,0,0.02,continuous,True,95000551,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,232,850 nm,continuous,47.763424166684366,120,0,,0,0.02,continuous,True,95000552,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,233,850 nm,continuous,47.499413333328754,120,0,,0,0.02,continuous,True,95000553,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,234,850 nm,continuous,47.41656583334285,120,19,,0,0.02,continuous,True,95000554,0.04,0.15833333333333333,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,235,850 nm,continuous,50.313669166644104,120,0,,0,0.02,continuous,True,95000555,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,236,850 nm,continuous,49.166009166644166,120,0,,0,0.02,continuous,True,95000556,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,237,850 nm,continuous,49.233968333343604,120,0,,0,0.02,continuous,True,95000557,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,238,850 nm,continuous,48.43509916666638,120,0,,0,0.02,continuous,True,95000558,0.04,0.0,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,239,850 nm,continuous,48.89749583335288,120,0,,0,0.02,continuous,False,95000559,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,240,850 nm,continuous,49.07135000000077,120,0,,0,0.02,continuous,False,95000560,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,241,850 nm,continuous,49.28963666667793,120,0,,0,0.02,continuous,False,95000561,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,242,850 nm,continuous,48.92422250001497,120,0,,0,0.02,continuous,False,95000562,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,243,850 nm,continuous,48.18964666668156,120,0,,0,0.02,continuous,False,95000563,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,244,850 nm,continuous,48.54121833332101,120,0,,0,0.02,continuous,False,95000564,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,245,850 nm,continuous,44.041010000000824,120,0,,0,0.02,continuous,False,95000565,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,246,850 nm,continuous,46.59688499999296,120,0,,0,0.02,continuous,False,95000566,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,247,850 nm,continuous,44.76478666665571,120,0,,0,0.02,continuous,False,95000567,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,248,850 nm,continuous,43.95174083335102,120,0,,0,0.02,continuous,False,95000568,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,249,850 nm,continuous,46.08215999999933,120,0,,0,0.02,continuous,False,95000569,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,250,850 nm,continuous,45.75392833333657,120,0,,0,0.02,continuous,False,95000570,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,251,850 nm,continuous,49.20989416668817,120,0,,0,0.02,continuous,False,95000571,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,252,850 nm,continuous,47.94994666666147,120,0,,0,0.02,continuous,False,95000572,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,253,850 nm,continuous,46.91512500000196,120,0,,0,0.02,continuous,False,95000573,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,254,850 nm,continuous,48.14555916667208,120,0,,0,0.02,continuous,False,95000574,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,255,850 nm,continuous,47.375465000004624,120,0,,0,0.02,continuous,False,95000575,0.04,nan,
+0.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,0,850 nm,continuous,50.809600000017475,120,0,,0,0.02,continuous,False,95000576,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,1,850 nm,continuous,19.933608333334025,120,120,,0,0.02,continuous,True,95000577,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,2,850 nm,continuous,20.505133333335834,120,120,,0,0.02,continuous,True,95000578,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,3,850 nm,continuous,19.297608333333,120,120,,0,0.02,continuous,True,95000579,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,4,850 nm,continuous,20.103964999998425,120,120,,0,0.02,continuous,True,95000580,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,5,850 nm,continuous,21.30242416666685,120,120,,0,0.02,continuous,True,95000581,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,3.0,6,850 nm,continuous,21.381724999992002,120,120,,0,0.02,continuous,True,95000582,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,7,850 nm,continuous,24.398102499981178,120,120,,0,0.02,continuous,True,95000583,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,8,850 nm,continuous,24.850903333329672,120,120,,0,0.02,continuous,True,95000584,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,9,850 nm,continuous,24.90781416666626,120,120,,0,0.02,continuous,True,95000585,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,10,850 nm,continuous,25.649980833319812,120,120,,0,0.02,continuous,True,95000586,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,11,850 nm,continuous,24.629205833328644,120,120,,0,0.02,continuous,True,95000587,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,3.0,12,850 nm,continuous,24.618510000012368,120,120,,0,0.02,continuous,True,95000588,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,13,850 nm,continuous,20.070694166649144,120,120,,0,0.02,continuous,True,95000589,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,14,850 nm,continuous,21.031084166679648,120,120,,0,0.02,continuous,True,95000590,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,15,850 nm,continuous,20.71405249998861,120,120,,0,0.02,continuous,True,95000591,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,16,850 nm,continuous,20.47719250000834,120,120,,0,0.02,continuous,True,95000592,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,17,850 nm,continuous,16.96466083330961,120,120,,0,0.02,continuous,True,95000593,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,3.0,18,850 nm,continuous,21.262447500005994,120,120,,0,0.02,continuous,True,95000594,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,19,850 nm,continuous,49.88245166665971,120,0,,0,0.02,continuous,True,95000595,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,20,850 nm,continuous,49.40430249998826,120,0,,0,0.02,continuous,True,95000596,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,21,850 nm,continuous,48.34459333333143,120,0,,0,0.02,continuous,True,95000597,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,22,850 nm,continuous,48.48120833333572,120,0,,0,0.02,continuous,True,95000598,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,23,850 nm,continuous,48.038289999991925,120,0,,0,0.02,continuous,True,95000599,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,24,850 nm,continuous,48.99034916667612,120,0,,0,0.02,continuous,True,95000600,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,25,850 nm,continuous,46.81546083332554,120,0,,0,0.02,continuous,True,95000601,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,26,850 nm,continuous,44.73581249997854,120,34,,0,0.02,continuous,True,95000602,0.04,0.2833333333333333,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,27,850 nm,continuous,43.00052499999462,120,94,,0,0.02,continuous,True,95000603,0.04,0.7833333333333333,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,28,850 nm,continuous,45.99999833332428,120,1,,0,0.02,continuous,True,95000604,0.04,0.008333333333333333,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,29,850 nm,continuous,46.00351499999912,120,0,,0,0.02,continuous,True,95000605,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,30,850 nm,continuous,46.358953333340956,120,0,,0,0.02,continuous,True,95000606,0.04,0.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,31,850 nm,continuous,44.87023916666052,120,120,,0,0.02,continuous,True,95000607,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,32,850 nm,continuous,45.86752916666228,120,120,,0,0.02,continuous,True,95000608,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,33,850 nm,continuous,45.576722499996926,120,119,,0,0.02,continuous,True,95000609,0.04,0.9916666666666667,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,34,850 nm,continuous,45.616103333334955,120,120,,0,0.02,continuous,True,95000610,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,35,850 nm,continuous,47.43960916666765,120,104,,0,0.02,continuous,True,95000611,0.04,0.8666666666666667,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,36,850 nm,continuous,45.2764033333248,120,120,,0,0.02,continuous,True,95000612,0.04,1.0,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,37,850 nm,continuous,48.143385000003036,120,0,,0,0.02,continuous,False,95000613,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,38,850 nm,continuous,47.813839166671336,120,0,,0,0.02,continuous,False,95000614,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,39,850 nm,continuous,47.9693766666666,120,0,,0,0.02,continuous,False,95000615,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,40,850 nm,continuous,49.212762500004224,120,0,,0,0.02,continuous,False,95000616,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,41,850 nm,continuous,48.720954166674346,120,0,,0,0.02,continuous,False,95000617,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,42,850 nm,continuous,48.26987500000541,120,0,,0,0.02,continuous,False,95000618,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,43,850 nm,continuous,46.260811666676695,120,0,,0,0.02,continuous,False,95000619,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,44,850 nm,continuous,45.69629333333675,120,0,,0,0.02,continuous,False,95000620,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,45,850 nm,continuous,47.232769999997494,120,0,,0,0.02,continuous,False,95000621,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,46,850 nm,continuous,44.92074916664327,120,0,,0,0.02,continuous,False,95000622,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,47,850 nm,continuous,44.03037083332796,120,0,,0,0.02,continuous,False,95000623,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,48,850 nm,continuous,45.31698000000688,120,0,,0,0.02,continuous,False,95000624,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,49,850 nm,continuous,48.05846583331004,120,0,,0,0.02,continuous,False,95000625,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,50,850 nm,continuous,48.9192500000172,120,0,,0,0.02,continuous,False,95000626,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,51,850 nm,continuous,47.28960749998805,120,0,,0,0.02,continuous,False,95000627,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,52,850 nm,continuous,48.114908333324514,120,0,,0,0.02,continuous,False,95000628,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,53,850 nm,continuous,47.487866666688205,120,0,,0,0.02,continuous,False,95000629,0.04,nan,
+10.0,patch,,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,54,850 nm,continuous,47.97745166667179,120,0,,0,0.02,continuous,False,95000630,0.04,nan,
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,55,850 nm,continuous,51.267240833324955,120,14,,0,0.02,continuous,True,95000631,0.04,0.11666666666666667,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,56,850 nm,continuous,49.436454999977286,120,63,,0,0.02,continuous,True,95000632,0.04,0.525,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,57,850 nm,continuous,49.433320833334925,120,0,,0,0.02,continuous,True,95000633,0.04,0.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,58,850 nm,continuous,49.84538666667504,120,21,,0,0.02,continuous,True,95000634,0.04,0.175,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,59,850 nm,continuous,50.55166750001566,120,11,,0,0.02,continuous,True,95000635,0.04,0.09166666666666666,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",grass,9.144,60,850 nm,continuous,51.80830166667268,120,47,,0,0.02,continuous,True,95000636,0.04,0.39166666666666666,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,61,850 nm,continuous,43.96645416666919,120,5,,0,0.02,continuous,True,95000637,0.04,0.041666666666666664,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,62,850 nm,continuous,46.01869999999811,120,0,,0,0.02,continuous,True,95000638,0.04,0.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,63,850 nm,continuous,44.11851166666262,120,12,,0,0.02,continuous,True,95000639,0.04,0.1,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,64,850 nm,continuous,41.64202416665527,120,107,,0,0.02,continuous,True,95000640,0.04,0.8916666666666667,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,65,850 nm,continuous,46.315385833319546,120,42,,0,0.02,continuous,True,95000641,0.04,0.35,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",concrete,9.144,66,850 nm,continuous,44.31571499999336,120,0,,0,0.02,continuous,True,95000642,0.04,0.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,67,850 nm,continuous,41.357383333312704,120,120,,0,0.02,continuous,True,95000643,0.04,1.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,68,850 nm,continuous,41.50503166665658,120,120,,0,0.02,continuous,True,95000644,0.04,1.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,69,850 nm,continuous,41.40066833333549,120,120,,0,0.02,continuous,True,95000645,0.04,1.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,70,850 nm,continuous,43.363335833328165,120,120,,0,0.02,continuous,True,95000646,0.04,1.0,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,71,850 nm,continuous,43.49529083334952,120,113,,0,0.02,continuous,True,95000647,0.04,0.9416666666666667,sun
+10.0,patch,15.0,30.0,,,"XI (diamond grade, prismatic)",asphalt,9.144,72,850 nm,continuous,39.81983166665183,120,120,,0,0.02,continuous,True,95000648,0.04,1.0,sun

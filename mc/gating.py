@@ -43,7 +43,7 @@ STALE_FRAMES = 10     # no event for longer than the longest run (8 frames) + sl
 DROP_FRAMES = 40
 
 
-def frame_events(new, old, H_gyro=None, k_sigma=6.0):
+def frame_events(new, old, H_gyro=None, k_sigma=6.0, max_area=400, rule="dark", src_px=2.0):
     """Registered difference of two frames.
 
     Registration: warp the old frame by the gyro's rotation H_gyro (if given), then remove the
@@ -67,11 +67,23 @@ def frame_events(new, old, H_gyro=None, k_sigma=6.0):
     Hinv = np.linalg.inv(H)
     ev = []
     for sign, img, a, b in ((1, d, new, old_r), (-1, -d, old_r, new)):
-        for x, y, f in detect.find_blobs(img, thr, keep=80):
-            # the source must be bright in its 'on' frame and dark in its 'off' frame
-            on_ex, off_ex = detect.led_excess(a, [(x, y)]), detect.led_excess(b, [(x, y)])
-            if on_ex <= 3 * max(off_ex, 2.0):
-                continue
+        for x, y, f in detect.find_blobs(img, thr, max_area=max_area, keep=80):
+            # Both rules reject the crescents that misregistration leaves between two frames in
+            # which a source is equally lit (the source's excess barely changes between them).
+            # 'dark' (LEDs): bright in its 'on' frame, dark in its 'off' frame.
+            # 'change' (retroreflective tape, diffuse white when unlit and up to tens of pixels
+            # wide): the excess over a ring must grow by >= 25% of its lit value, measured in a box
+            # sized to the source (src_px = expected radius in pixels).
+            if rule == "dark":
+                on_ex, off_ex = detect.led_excess(a, [(x, y)]), detect.led_excess(b, [(x, y)])
+                if on_ex <= 3 * max(off_ex, 2.0):
+                    continue
+            elif rule == "change":
+                r_in = int(np.ceil(src_px)) + 1
+                on_ex = detect.led_excess(a, [(x, y)], r_in, 3 * r_in + 2)
+                off_ex = detect.led_excess(b, [(x, y)], r_in, 3 * r_in + 2)
+                if on_ex - off_ex <= max(0.25 * on_ex, 6.0):
+                    continue
             if sign == 1:
                 mx, my = x, y
             else:  # back into the old frame, where the LED was lit
@@ -82,7 +94,7 @@ def frame_events(new, old, H_gyro=None, k_sigma=6.0):
 
 
 class Track:
-    __slots__ = ("xy", "meas", "flux", "events", "chain", "last")
+    __slots__ = ("xy", "meas", "flux", "events", "chain", "last", "sw")
 
     def __init__(self, e, k):
         x, y, f, s, mx, my = e
@@ -90,32 +102,52 @@ class Track:
         self.events = [(k, s)]
         self.chain = 1
         self.last = k
+        self.sw = -10      # index of the last illuminator switch this track followed (known-phase mode)
 
-    def add(self, e, k):
+    def add_known(self, e, k, sw):
+        """Known-phase mode: the event has the expected sign at an illuminator switch. The chain
+        grows if the track also followed the previous switch, else restarts at 1."""
+        x, y, f, s, mx, my = e
+        self.chain = self.chain + 1 if self.sw == sw - 1 else 1
+        self.sw = sw
+        self.events.append((k, s))
+        self.xy, self.meas, self.flux = np.array([x, y], float), (mx, my), f
+        self.last = k
+        return True
+
+    def add(self, e, k, ignore_weak_repeat=False):
         x, y, f, s, mx, my = e
         k0, s0 = self.events[-1]
+        if ignore_weak_repeat and s == s0 and f < 0.5 * self.flux:
+            return False   # a weak echo of the last step (sub-pixel misregistration), not a transition
         self.chain = self.chain + 1 if (s != s0 and k - k0 in VALID_GAPS) else 1
         self.events.append((k, s))
         self.xy, self.meas, self.flux = np.array([x, y], float), (mx, my), f
         self.last = k
+        return True
 
 
 class Gater:
     """Feeds frames one at a time; keeps tracks; returns gated candidates per frame."""
 
-    def __init__(self):
+    def __init__(self, max_area=400, rule="dark", src_px=2.0, known_phase=False):
         self.tracks = []
         self.prev = None
         self.k = 0
+        # known_phase: the observer drives the light (an illuminator on the drone), so it knows
+        # in which frames the light switched and in which direction (push(..., expect=+1/-1/0)).
+        self.known_phase, self.n_switch = known_phase, 0
+        self.max_area = max_area   # largest blob accepted (px): extended retro patches at 1 m need more
+        self.rule, self.src_px = rule, src_px
 
-    def push(self, frame, H_gyro=None):
+    def push(self, frame, H_gyro=None, expect=0):
         """H_gyro: 3x3 map of image points from the previous frame to this one, from the gyro
         (None: image registration only). Returns the tracks that transitioned in this frame."""
         k, self.k = self.k, self.k + 1
         if self.prev is None:
             self.prev = frame
             return []
-        H, ev = frame_events(frame, self.prev, H_gyro)
+        H, ev = frame_events(frame, self.prev, H_gyro, max_area=self.max_area, rule=self.rule, src_px=self.src_px)
         self.prev = frame
         for tr in self.tracks:
             p = H @ np.array([tr.xy[0], tr.xy[1], 1.0])
@@ -123,6 +155,14 @@ class Gater:
             if k - tr.last > STALE_FRAMES:
                 tr.chain = 0
         self.tracks = [t for t in self.tracks if k - t.last <= DROP_FRAMES]
+        if self.known_phase:
+            if expect == 0:
+                return []                        # the light did not switch: nothing can be ours
+            self.n_switch += 1
+            ev = [e for e in ev if e[3] == expect]
+            for tr in self.tracks:               # a track that missed the previous switch restarts
+                if tr.sw < self.n_switch - 1:
+                    tr.chain = 0
         hit, kept = [], []
         # strongest events first. Non-maximum suppression: an event within ASSOC_PX of a stronger
         # one in the same frame is dropped. This removes the fragments that MJPEG ringing leaves
@@ -141,14 +181,17 @@ class Gater:
                     best, bd = tr, dd
             if best is None:
                 best = Track(e, k)
+                best.sw = self.n_switch
                 self.tracks.append(best)
-            else:
-                best.add(e, k)
+            elif self.known_phase:
+                best.add_known(e, k, self.n_switch)
+            elif not best.add(e, k, ignore_weak_repeat=self.rule != "dark"):
+                continue
             hit.append(best)
         return hit
 
 
-def gated_pose(hit, K, cam_K):
+def gated_pose(hit, K, cam_K, h_expected=None, h_tol=0.2):
     """Constellation pose from the tracks that transitioned now and have chain >= K.
     The LEDs switch together, so all members share the sign: points are taken in the lit frame,
     and 'frame' says which (0 = this frame, -1 = the previous one, for a 'turned off' event).
@@ -170,6 +213,9 @@ def gated_pose(hit, K, cam_K):
     if sol is None or sol[2] > 1.5 or sol[1][2] <= 0:
         return None, len(cand)
     R, t, err = sol
+    # optional range check: the constellation's distance must agree with the rangefinder
+    if h_expected is not None and abs(t[2] - h_expected) > h_tol * h_expected:
+        return None, len(cand)
     return dict(R=R, t=t, reproj=err, pts=pts, idx=idx, tracks=used, frame=0 if signs[0] == 1 else -1), len(cand)
 
 
