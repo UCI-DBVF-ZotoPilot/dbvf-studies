@@ -160,6 +160,8 @@ def render_signal(cam: Camera, bg, ground, filt, payload: Payload, R, t, led_flu
             r = int(6 * sig) + 2
             xs, ys = slice(max(int(px) - r, 0), int(px) + r), slice(max(int(py) - r, 0), int(py) + r)
             g = np.exp(-((xx[ys, xs] - px) ** 2 + (yy[ys, xs] - py) ** 2) / (2 * sig * sig))
+            if g.sum() <= 0:   # LED outside the image (lid partly out of frame)
+                continue
             patch[ys, xs] += led_flux_dn10 * S * S * g / g.sum()  # sums to the flux after downsampling
     patch = cv2.resize(patch * mask, (w, h), interpolation=cv2.INTER_AREA)
     m = cv2.resize(mask, (w, h), interpolation=cv2.INTER_AREA)
@@ -173,3 +175,52 @@ def camera_rotation_warp(img, cam: Camera, Rc):
     Hr = cam.K @ Rc @ np.linalg.inv(cam.K)
     return cv2.warpPerspective(img, Hr, (cam.width, cam.height), flags=cv2.INTER_LINEAR,
                                borderMode=cv2.BORDER_REFLECT)
+
+
+class GlintField:
+    """Specular glints over a 1.2 s sequence, three kinds (ASSUMED default mix, one third each):
+
+    - static:  fixed on the ground, constant. They move only with camera sway, so the
+               registered ON-OFF difference cancels them.
+    - flicker: fixed on the ground, switching on/off at random. Each glint has its own switch
+               probability q per frame (water ripples, leaves, wind-blown foil). The run
+               lengths are geometric, so by chance a few look like the blink code's timing.
+    - drift:   constant brightness, moving across the ground at 0.5-3 px/frame (a car, a
+               sparkle travelling over water). In a difference image every move leaves a
+               +blob and a -blob.
+
+    Positions are kept in reference-frame pixels. Each frame they are mapped through the
+    camera's sway rotation, Hr = K Rc K^-1, like the rest of the scene.
+    Brightness is in units of the sunlit ground (2-20x, often saturating). A glint is
+    reflected sunlight, so a bandpass filter does not dim it relative to the sun: relative to
+    the ground it scales by rho_ground(no filter) / rho_ground(filter) (`gain`).
+    """
+
+    def __init__(self, cam: Camera, rng, n=30, gain=1.0, peak=20.0, mix=(1, 1, 1)):
+        k = rng.choice(3, n, p=np.array(mix, float) / sum(mix))   # 0 static, 1 flicker, 2 drift
+        self.kind = k
+        self.xy = rng.uniform([0, 0], [cam.width, cam.height], (n, 2))
+        self.r = rng.uniform(0.4, 1.5, n)
+        self.amp = rng.uniform(2, peak, n) * gain * cam.ground_dn10
+        self.q = rng.uniform(0.2, 0.8, n)              # flicker switch probability per frame
+        self.on = rng.random(n) < 0.5
+        ang = rng.uniform(0, 2 * np.pi, n)
+        self.v = rng.uniform(0.5, 3.0, n)[:, None] * np.column_stack([np.cos(ang), np.sin(ang)])
+        self.rng = rng
+
+    def step(self):
+        """Advance one frame: flickers may switch, drifters move."""
+        sw = (self.kind == 1) & (self.rng.random(len(self.kind)) < self.q)
+        self.on = np.where(sw, ~self.on, self.on)
+        self.xy = self.xy + np.where((self.kind == 2)[:, None], self.v, 0.0)
+
+    def render(self, img, cam: Camera, Rc):
+        Hr = cam.K @ Rc @ np.linalg.inv(cam.K)
+        p = np.column_stack([self.xy, np.ones(len(self.xy))]) @ Hr.T
+        p = p[:, :2] / p[:, 2:]
+        lit = (self.kind != 1) | self.on
+        for (x, y), r, a in zip(p[lit], self.r[lit], self.amp[lit]):
+            x0, y0 = int(x) - 5, int(y) - 5
+            yy, xx = np.mgrid[y0:y0 + 11, x0:x0 + 11]
+            ok = (xx >= 0) & (yy >= 0) & (xx < cam.width) & (yy < cam.height)
+            img[yy[ok], xx[ok]] += a * np.exp(-((xx[ok] - x) ** 2 + (yy[ok] - y) ** 2) / (2 * r * r))

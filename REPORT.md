@@ -1,10 +1,90 @@
 # LED constellation vs AprilTag for nadir payload pose (OV9281, 3-12 m, daylight)
 
-Synthetic-first study, 2026-11-18. Everything here comes from a physically based simulation (radiometry,
+Synthetic-first study, 2026-11-18; extended 2026-11-19 for an unfiltered camera (Section 11). Everything here comes from a physically based simulation (radiometry,
 optics, sensor noise, MJPEG, camera sway, real background plates). No flight or bench data yet.
 All code is in this folder; every number can be regenerated (see "Reproduce" at the end).
 
-## 1. Answer first
+## 1. Answer first (updated 2026-11-19: the camera stays unfiltered)
+
+**Decision taken since the first version:** no optical filter on the camera for now, because it must
+also serve general-purpose vision (payload edges, ground symbols, tags). A filter may come later. The
+original answer, which assumed a 940 nm bandpass, is kept below as Section 1b. Section 11 has the
+new work behind this update.
+
+**Recommendation: an unfiltered red LED constellation with a blink-code ID and per-candidate code
+gating (K = 3), plus a 20 cm tag36h11 printed in the centre of the same lid for the final approach.**
+
+- **LEDs:** five **660 nm deep-red LEDs, at least 50 mW/sr each** toward the camera (design the
+  driver for 100 mW/sr). 630, 660 and 850 nm perform the same unfiltered. 660 nm is chosen because a
+  later 660 nm bandpass then multiplies the LED contrast by 7-29x with the same beacons.
+- **Code gating, K = 3:** a bright spot may enter constellation labelling only after it has made 3
+  consecutive on/off transitions with the blink code's timing (gaps of 2, 4, 6 or 8 frames,
+  alternating sign). This fixes the glint failure. The first pose comes about 100 ms after the
+  LEDs come into view.
+- **Lid layout:** 20 cm tag (quiet zone included) in the centre, the five LEDs outside it on the
+  matte-black lid. **Do not put the LEDs in the tag's white quiet zone.** On white paper the LEDs
+  vanish whenever the paper clips (Section 11.5).
+- **Gyro-aided registration:** warp the previous frame by the gyro's rotation before differencing
+  and tracking. Image-only registration misses camera roll.
+
+| At 9.1 m (30 ft), unfiltered, 30x30 cm area | Old pair detector | Gated, K = 3 |
+|---|---|---|
+| Detected after lock, 30 realistic glints (static, flickering, drifting) | 0.98 | 0.98 |
+| ... 100 / 300 glints | 0.50 / 0.02 | 1.00 / 0.97 |
+| ... 100 "sparkle" glints (all flicker, like water) | 0.05 | 0.99 |
+| False constellations per empty frame (worst glint case) | 0.005 | 0.0003 (1 in 2880 frames) |
+| Wrong IDs | 0 | 0 |
+| Blink ID decoded in 1.2 s | 0.88 (30 glints) / 0 (300) | 0.96-1.00 |
+| First valid pose (median) | 20 ms (30 glints) / 800 ms (300) | 70-110 ms |
+| Minimum LED power for ≥ 95% detection and ≥ 80% ID at 9.1 m | (not measured) | **20 mW/sr** (10 fails) |
+| Lateral p95 (bearing x known height) / yaw p95 | | 0.19 cm / 1.2-1.5° |
+
+**Final approach (1-3 m)**, 20 cm tag + LEDs on black, best estimate available:
+- **Detection:** 1.00 in every case tested, including a sun glint on the tag, 4 px motion blur and
+  both exposure policies.
+- **Lateral p95:** 0.01-0.06 cm.
+- **Yaw p95 from PnP:** 0.04-0.23° (0.56° with 4 px blur at 3 m).
+- **Either feature alone fails somewhere:** the tag alone is 0% under a sun glint. LEDs in the quiet
+  zone fall to 0.04-0.67.
+
+**System accuracy is unchanged (Section 6), and it still sets the limit:**
+- ±2 cm lateral (95%) holds below about 2.3 m, and ±5 cm below about 5.7 m.
+- At 9.1 m the calibrated system error is 8 cm (2σ). Yaw is about 1.1-1.6° (95%).
+- Vision contributes under 0.3 cm everywhere. The passive tag does not buy accuracy on the final
+  approach, because LEDs alone are already 30x better than the system budget. What it buys is a
+  second, independent detection and a sub-0.1° PnP yaw.
+
+**What a later 660 nm bandpass buys with the same beacons (Section 11.3):**
+- **Contrast:** 7.4x on concrete and asphalt, 29x on grass. With the filter, 5 mW/sr already
+  gives 0.99 (unfiltered: 0.33).
+- **Not glint immunity:** glints are reflected sunlight and pass the filter. On grass they get
+  3.7x brighter relative to the ground. The code gating is what handles glints.
+
+### Conditions
+
+1. LEDs at least **50 mW/sr** (20 mW/sr is the measured minimum at 9.1 m; 50 gives 2.5x margin
+   there and 1.45x at 12 m), 660 nm, Lambertian or wide beam.
+2. **Code gating with K = 3.** K = 2 fails with dense glints (0.46-0.49). K = 4 adds about 30 ms and
+   no robustness.
+3. **Gyro rotation for registration and track prediction** (frame-to-frame rotation, about 0.02°
+   accurate). Phase correlation then removes only the residual shift.
+4. Score and solve **in the frame where the LEDs are lit**: frame k for a 'turned on' event, k-1
+   for 'turned off'.
+5. Everything from the first version that does not depend on the filter still holds:
+   - bearing x rangefinder height for lateral;
+   - calibration of intrinsics, mount and time offset;
+   - ROI tracking on the Orin Nano;
+   - tag36h11 only, hamming 0, never tag16h5.
+6. **On the Orin Nano**, the gated pipeline costs 49-70 ms per full frame on this PC. That is
+   measured with 6 processes running, and includes evaluating four K values. Acquisition therefore
+   needs a burst of about 10 consecutive frames, processed at whatever rate the CPU allows (a
+   latency of about 0.5 s), then ROI tracking at frame rate (Section 11.6).
+
+## 1b. Original answer (2026-11-18): assumes a 940 nm bandpass on the camera
+
+> Kept for the record, and as the design to switch to if a filter is added later. Points that
+> Section 11 overturns are marked **Superseded**.
+
 
 **Recommendation: pursue Option A, an active 940 nm LED constellation with a 940 nm bandpass filter on
 the camera and a blink-code ID, with conditions (below). Optionally add a printed tag on the same lid
@@ -49,6 +129,9 @@ answer at all in real daylight:
 2. **Filter:** a 940 nm bandpass (about 50 nm wide) on the lens. The OV9281 has no IR-cut filter, so
    this works. Without a filter, red LEDs need the same 200 mW/sr and **fail completely with 30
    background glints** (0.17), because a glint looks like an LED in a single frame.
+   **Superseded (Section 11):** the 0.17 came from an unrealistic glint model. With per-candidate
+   code gating (K = 3), unfiltered red LEDs hold 0.97-1.00 even with 300 glints, and need only
+   20 mW/sr at 9.1 m. A filter adds 7-29x contrast but does not remove glints.
 3. **Focus the lens at 940 nm.** A soft spot (σ ≥ 1.6 px) costs the filtered LED 40% of detections.
    M12 lenses focused in visible light shift focus at 940 nm.
 4. **Lateral = bearing of the constellation centre x height from a rangefinder** (what ArduPilot's
@@ -59,7 +142,9 @@ answer at all in real daylight:
 6. **On the Orin Nano, track a region of interest** after the first lock. Full-frame processing at
    100 FPS doesn't fit on the CPU (Section 7).
 7. **Gate on the blink ID** before trusting a pose: the geometric check alone accepts about 1 false
-   constellation per 80 empty frames on asphalt.
+   constellation per 80 empty frames on asphalt. **Superseded by code gating** (Section 11.1): K = 3
+   timing-checked transitions per candidate before labelling. That gave 0 false constellations in
+   2880 empty frames, except 1 at 300 glints.
 
 ### When to choose the tag instead (Option B)
 
@@ -75,7 +160,9 @@ so it needs a rangefinder too. **Do not use tag16h5:** even with hamming 0 it pr
 ### Hybrid
 
 A tag printed on the lid between the LEDs costs nothing. It gives a passive fallback and the
-sub-millimetre bearing of the tag at low altitude. Laser toner is carbon black, which also absorbs at
+sub-millimetre bearing of the tag at low altitude. **Superseded in part (Section 11.5):** the LEDs
+must not sit on the tag's white paper, where they vanish when the paper clips. Use a 20 cm tag in
+the centre with the LEDs outside it on black. Laser toner is carbon black, which also absorbs at
 940 nm, so the tag *should* still be visible through the 940 nm filter. That was not simulated: the
 bench test below checks it.
 
@@ -352,6 +439,9 @@ What the numbers mean:
   if exposure stays short (0.03-0.1 ms unfiltered; 0.9-4 ms behind a 50 nm filter).
 - **The filtered LED weakens with soft focus** (0.62 at σ 1.6): with a narrow filter the blob is spread
   over more pixels at a modest peak, and the shape filter starts rejecting it. Focus at 940 nm.
+- **Superseded (Section 11.1-11.3):** the glint model here (15 new random glints per frame) is
+  harsher than a realistic mix, and a bandpass filter does not dim glints relative to the sun. Read
+  the next bullet with that in mind.
 - **Glints** are the unfiltered LED's failure mode. A single-frame bright spot is indistinguishable
   from an LED, and the brute-force labelling then finds a wrong constellation or none. The filter
   removes about 95% of the sunlight, and the glints with it.
@@ -603,3 +693,358 @@ per frame.
 | `experiments/timing.py` | compute benchmark |
 | `experiments/error_budget.py` | system budget (edit the assumptions there) |
 | `experiments/analyze.py` | figures and tables |
+| `mc/gating.py` | (Section 11) events, tracks, per-candidate code gating, ID from tracks |
+| `experiments/unfiltered.py` | (Section 11) 1.2 s sequences: gating K, wavelength, power, filter upgrade |
+| `experiments/hybrid.py` | (Section 11) final approach 1-3 m: LEDs, tag, hybrid lids |
+| `experiments/analyze_unfiltered.py` | (Section 11) figures 7-10 and results/tables_unfiltered.md |
+
+## 11. Update 2026-11-19: unfiltered camera
+
+The camera stays unfiltered so it can also do general-purpose vision. This section answers four
+questions for that case:
+
+1. how to fix the unfiltered LED's glint failure;
+2. which LED wavelength to use, and what a later filter adds;
+3. how much LED power is needed;
+4. whether passive features help on the final approach.
+
+New code:
+- [mc/gating.py](mc/gating.py): events, tracks, code gating, ID from tracks;
+- `scene.GlintField`: three kinds of glint;
+- [experiments/unfiltered.py](experiments/unfiltered.py): 1.2 s sequences;
+- [experiments/hybrid.py](experiments/hybrid.py): 1-3 m;
+- [experiments/analyze_unfiltered.py](experiments/analyze_unfiltered.py).
+
+All tables are in [results/tables_unfiltered.md](results/tables_unfiltered.md). Nothing here used
+the GPU. The system crash and WHEA logs were checked first: no new events since the known
+2026-11-18 crashes.
+
+### 11.1 Per-candidate code gating: how it works
+
+**Why the old detector fails.** Without a filter, a sunlit glint can be as bright as an LED. The old
+detector looks at one ON-OFF frame pair, keeps the 12 brightest blobs and searches them for the
+constellation. A glint that happens to flicker between those two frames looks exactly like an LED
+switching on. When flickering glints outnumber the LEDs, they push the LEDs out of the top 12.
+
+**What glints cannot fake: the code's timing.** The LEDs blink a Manchester code with 2-frame slots
+(Section 3.6). Data runs last 1 or 2 slots. The sync holds 3. Where a word meets the next sync, a run
+can reach 4 slots: a final `[0,1]` followed by sync `111`, or sync `000` followed by a first bit
+`[0,1]`. So between two transitions of a real LED there are **exactly 2, 4, 6 or 8 frames**, and the
+signs alternate (on, off, on, ...). The LED clock is free-running (±50 ppm), but drift over a few
+slots is far below one frame, so the gaps are exact integers.
+
+**Pipeline per frame k** (`gating.Gater.push`):
+
+1. **Register** frame k-1 onto frame k:
+   - first the gyro's rotation, `H_gyro = K R_rel K⁻¹`;
+   - then phase correlation for the residual shift.
+
+   The total map is `H = T(shift) · H_gyro`. A translation alone cannot follow camera roll
+   (0.1° per frame at 10 °/s moves a point 250 px from the centre by 0.4 px). The black lid's edge,
+   6 cm from the LEDs, then leaves crescents that merge with the LED blobs.
+2. **Events:**
+   - take blobs in `+d` ("turned on") and `-d` ("turned off"), with `d = frame_k − H(frame_k-1)`,
+     above 6σ (robust MAD noise);
+   - keep only blobs whose source is really dark in its "off" frame;
+   - suppress weaker blobs within 4 px of a stronger one (non-maximum suppression). This drops the
+     MJPEG ringing fragments around a saturated LED, and the second half of a drifting glint's
+     +/− pair.
+3. **Tracks:**
+   - every event joins the nearest track within 4 px, after the track has been carried forward
+     by H;
+   - 4 px is under half the smallest LED spacing at 12 m (10.7 px).
+4. **Chain:**
+   - a new event extends the track's chain if its sign is opposite to the last event and the gap
+     is 2, 4, 6 or 8 frames;
+   - otherwise the chain restarts at 1;
+   - more than 10 frames without an event resets the chain.
+5. **Gate:**
+   - only tracks with chain ≥ K that transitioned in this frame may enter the constellation
+     labelling (Section 3.5), and they must all share the same sign;
+   - the points are those measured in the frame where the LEDs are lit: frame k for "on", k-1 for
+     "off", mapped back through H⁻¹;
+   - the pose then comes from IPPE as before.
+6. **ID:**
+   - the blink word is decoded from the event history of the constellation's own tracks, using
+     every event, including those before the gate opened (`decode_from_tracks`);
+   - a frame counts as a transition if most member tracks saw one there.
+
+**Why K = 3 is enough** (the maths). Take a glint fixed on the ground that switches state with
+probability q in each frame. The gap until its next switch is n frames with probability
+`q (1 − q)^(n−1)` (geometric). So
+
+    P(gap ∈ {2, 4, 6, 8}) = q(1−q) + q(1−q)³ + q(1−q)⁵ + q(1−q)⁷  ≤ 0.33   (largest at q ≈ 0.5)
+
+and passing K events needs K − 1 valid gaps: **≤ 0.33, 0.11 and 0.04 for K = 2, 3 and 4**. A false
+pose needs more than that. At least 4 such glints must pass in the same frame with the same sign,
+and fit the LED layout to within 5% (the nearest wrong labelling is 18-31% away). A glint that
+drifts across the ground leaves a + and a − blob each frame, so its gaps are 1 frame: it never
+passes.
+
+**Cost.** K extra transitions before the first pose: about 2 slots each, so K = 3 means about
+60-100 ms after the LEDs come into view.
+
+**Glint model** (`scene.GlintField`, ASSUMED mix, one third each). Brightness is 2-20x the sunlit
+ground, often saturating.
+- **Static:** fixed on the ground. Cancels in the registered difference.
+- **Flickering:** fixed position, switching on and off with its own probability q ∈ [0.2, 0.8] per
+  frame (ripples, leaves, foil).
+- **Drifting:** constant brightness, moving 0.5-3 px per frame (a car, sparkle travelling over
+  water).
+
+All of them move with camera sway. Two stress variants: 100 and 300 glints of the same mix, and
+100 "sparkle" glints that all flicker.
+
+> **This supersedes the glint model of the main study.** There, 15 static glints were joined by
+> 15 brand-new glints at random positions in *each* frame of every pair: in effect 30 one-frame
+> flashes per pair. That model produced the "17% with 30 glints" result for the unfiltered red LED
+> (Section 4.3). With the realistic mix above, the same old detector holds 0.98 at 30 glints. It
+> collapses at 100-300 glints, or when every glint flickers.
+
+**Gyro (ASSUMED).** Frame-to-frame rotation known to 0.02° (1σ per axis), covering MEMS noise and
+camera-IMU timestamp jitter. The flight controller's IMU provides this. Without a gyro, tracks
+split across the 8-frame gaps when the camera rolls. The first version of the tracker did exactly
+that, and lost the ID.
+
+### 11.2 Results: K = 2, 3 and 4 against the old detector
+
+9.1 m, 630 nm unfiltered, 200 mW/sr. 24 sequences of 1.2 s per glint condition (8 each on grass,
+concrete and asphalt), plus 24 empty sequences (2880 frames). "Detected" = share of LED transitions
+with a correct pose after the first one (bearing within 5 cm, yaw within 10°).
+
+![gating](figs/fig7_gating.png)
+
+| Glints | Detector | Detected | First pose, median ms | ID in 1.2 s | False constellations per empty frame |
+|---|---|---|---|---|---|
+| 30 mixed | old pair detector | 0.98 | 20 | 0.88 | 0.0003 |
+| | K = 1 (all blobs, no timing) | 1.00 | 20 | 0.96 | 0 |
+| | K = 2 | 0.99 | 40 | 0.96 | 0 |
+| | **K = 3** | **0.98** | **70** | **0.96** | **0** |
+| | K = 4 | 0.98 | 120 | 0.96 | 0 |
+| 100 mixed | old pair detector | 0.50 | 75 | 0.17 | 0.0010 |
+| | K = 1 | 0.30 | 155 | 0.92 | 0.0003 |
+| | K = 2 | 0.99 | 75 | 1.00 | 0 |
+| | **K = 3** | **1.00** | **110** | **1.00** | **0** |
+| | K = 4 | 0.99 | 145 | 1.00 | 0 |
+| 300 mixed | old pair detector | 0.02 | 800 | 0 | 0.0031 |
+| | K = 1 | 0.00 | none | 0 | 0 |
+| | K = 2 | 0.49 | 100 | 1.00 | 0 |
+| | **K = 3** | **0.97** | **95** | **1.00** | **0.0003** |
+| | K = 4 | 0.98 | 130 | 1.00 | 0 |
+| 100 sparkle | old pair detector | 0.05 | 195 | 0 | 0.0052 |
+| | K = 1 | 0.00 | none | 0 | 0.0010 |
+| | K = 2 | 0.46 | 90 | 1.00 | 0 |
+| | **K = 3** | **0.99** | **100** | **1.00** | **0** |
+| | K = 4 | 1.00 | 125 | 1.00 | 0 |
+
+- **No wrong IDs** with any detector, and **no wrong poses** on the payload with K ≥ 2.
+- **K = 1 is worse than the old detector in dense glints.** Without the timing check, every glint
+  event is a candidate. The labelling then tries only the 10 brightest, and glints win.
+- **K = 2 lets about a third of the flickering glints through** (the 0.33 above), enough to crowd the
+  labelling at 300 glints.
+- **K = 3 holds 0.97-1.00 in every condition.** It produced one false constellation in 2880 empty
+  frames at 300 glints. It gives no wrong ID, because the ID needs a full parity-checked word.
+- **K = 4 gains nothing measurable** and costs about 30 ms more to the first pose.
+- **Concrete is the hardest ground** (0.90-0.95 at K = 3 in some cells). Its low texture makes the
+  noise estimate small, so the lid-edge residue reaches threshold more often.
+
+### 11.3 LED wavelength, and what a later filter adds
+
+Gated with K = 3, 200 mW/sr, 30 glints. 8 sequences per ground and altitude.
+
+![wavelength](figs/fig8_wavelength.png)
+
+| LED | 6 m: detected / ID | 9.1 m: detected / ID | 12 m: detected / ID | Lateral p95 6 / 9.1 / 12 m (cm) | Yaw p95 (deg) |
+|---|---|---|---|---|---|
+| 630 nm, no filter | 0.98 / 1.00 | 0.98 / 0.96 | 0.96 / 0.92 | 0.11 / 0.19 / 0.29 | 1.2-1.5 |
+| 660 nm, no filter | 0.97 / 0.92 | 0.98 / 1.00 | 0.97 / 0.96 | 0.12 / 0.17 / 0.26 | 1.1-1.2 |
+| 850 nm, no filter | 0.97 / 1.00 | 0.91 / 0.88 | 0.98 / 0.96 | 0.13 / 0.19 / 0.27 | 1.0-1.7 |
+| 660 nm + 660 bandpass | 0.94 / 0.92 | 0.97 / 0.92 | 0.96 / 0.92 | 0.11 / 0.15 / 0.22 | 1.1-1.2 |
+
+**Without a filter, wavelength barely matters.** The camera integrates the whole sunlit spectrum,
+so the background is the same for every LED. Only the sensor's QE at the LED's wavelength changes:
+
+    C_unfiltered ∝ I · QE(λ_LED):   QE 0.56 (630 nm), 0.54 (660 nm), 0.36 (850 nm)
+
+So an 850 nm LED needs 1.6x the radiant intensity of a red one for the same contrast. The
+differences in the table (for example 850 nm at 9.1 m on concrete) are within the scatter of 8
+sequences.
+
+Practical differences:
+- red is visible to people: a cue for ground crew, a nuisance for neighbours;
+- 850 nm is invisible, and its eye-safety limits apply without a blink reflex;
+- 660 nm deep-red emitters (horticulture parts) are efficient and cheap;
+- **660 nm keeps the filter upgrade open.**
+
+**What the 660 bandpass buys.** At 200 mW/sr every option is already near 1.00, so this test can't
+show it. Radiometry (`mc/radiometry.py`) and a low-power run can:
+
+| Ground | LED contrast, no filter | with 660 bandpass | Gain | Glints relative to ground, with filter |
+|---|---|---|---|---|
+| grass | 25 | 717 | **29x** (grass is dark at 660 nm) | **3.7x brighter** |
+| concrete | 15 | 112 | 7.4x | 0.95x |
+| asphalt | 56 | 424 | 7.6x | 0.98x |
+
+(200 mW/sr at 9.1 m, brightest-pixel contrast against the ground.) Exposure grows from
+0.03-0.1 ms to 0.2-1.4 ms, which is still short for 10 °/s of sway.
+
+| 9.1 m, K = 3 | Detected, with 660 bandpass (worst ground) | ID | Detected, no filter |
+|---|---|---|---|
+| 1 mW/sr | 0.84 (0.53) | 1.00 | not run |
+| 2 mW/sr | 0.93 (0.79) | 1.00 | not run |
+| 5 mW/sr | 0.99 (0.96) | 1.00 | 0.33 |
+| 10 mW/sr | 0.99 (0.96) | 1.00 | 0.94 |
+| 200 mW/sr, 300 glints | 0.98 (0.94) | 1.00 | 0.97 |
+
+So a later filter is worth about 7-29x in LED power. It does **not** remove glints: they are
+sunlight, and they pass the filter just as the sun's own light does. The code gating handles glints
+with or without it.
+
+> **Superseded (Section 4.3 of the main study):** "the filter removes about 95% of the sunlight,
+> and the glints with it" is wrong. The main sweep held glint brightness fixed relative to the
+> ground under every filter, so the filtered LED simply outshone them.
+
+### 11.4 Minimum LED power (unfiltered)
+
+9.1 m, K = 3, 30 glints, 8 sequences per ground.
+
+![power](figs/fig9_power.png)
+
+| mW/sr | 630 nm: detected (worst ground) / ID (worst) | 660 nm: detected (worst ground) / ID (worst) |
+|---|---|---|
+| 5 | 0.33 (0.00) / 0.33 (0.00) | 0.33 (0.00) / 0.33 (0.00) |
+| 10 | 0.93 (0.84) / 1.00 (1.00) | 0.94 (0.89) / 1.00 (1.00) |
+| **20** | **0.98 (0.94) / 0.96 (0.88)** | **0.98 (0.94) / 0.96 (0.88)** |
+| 50 | 1.00 (0.99) / 1.00 (1.00) | 0.98 (0.95) / 0.96 (0.88) |
+| 100 | 0.98 (0.95) / 1.00 (1.00) | 0.97 (0.90) / 1.00 (1.00) |
+| 200 | 0.98 (0.95) / 0.96 (0.88) | 0.98 (0.95) / 1.00 (1.00) |
+
+- **Minimum: 20 mW/sr per LED** for ≥ 95% detection and ≥ 80% ID (pooled over grounds) at 9.1 m.
+  The cliff lies between 5 and 10 mW/sr. At 5 mW/sr, two of the three grounds give nothing.
+- Contrast scales as `I / h²`, so 20 mW/sr at 9.1 m equals 35 mW/sr at 12 m.
+- **Specify ≥ 50 mW/sr** (2.5x margin at 9.1 m, 1.45x at 12 m) and size the driver for 100 mW/sr.
+  The margin covers off-axis beam fall-off (a Lambertian LED loses cos θ), low sun, dust and ageing.
+- This sweep used 30 glints. Dense glints were tested at 200 mW/sr only.
+
+### 11.5 Final approach, 1-3 m: LEDs, tag or both
+
+Unfiltered red LEDs at 200 mW/sr and tag36h11, with 30 glints and 25 trials per cell (grass,
+concrete, asphalt). Each trial is one ON/OFF frame pair, using the pair detector (at 1-3 m the
+LEDs outshine every glint).
+
+Lids:
+- LEDs alone on the black lid;
+- a 30 cm tag alone on the grey lid;
+- the 30 cm tag with the LEDs in its white quiet zone (|x| or |y| = 0.14 m, inside the 0.12-0.15 m
+  band);
+- a 20 cm tag in the centre with the LEDs outside it on the black lid.
+
+Exposure:
+- "ground": the ground at 30% of full scale;
+- "tag-metered": the white paper at 70% of full scale, whatever the ground.
+
+Failure modes: a sun glint on a glossy tag, and 4 px of motion blur.
+
+![hybrid](figs/fig10_hybrid.png)
+
+*"LEDs alone" (blue) sits at 1.00 throughout, hidden under the orange line.*
+
+| Setup (detected / lateral p95 cm / PnP yaw p95 deg) | Baseline, 1-3 m | Sun glint on the tag | 4 px motion blur |
+|---|---|---|---|
+| LEDs alone, black lid | 1.00 / 0.03-0.06 / 0.07-0.23 | 1.00 (not affected) | 1.00 / 0.05-0.08 / 0.08-0.23 |
+| 30 cm tag alone | 0.97-1.00 / 0.007-0.020 / 0.02-0.10 | **0.00** | 0.96-1.00 / 0.02-0.09 / 0.06-0.51 |
+| 30 cm tag, LEDs in its quiet zone: LEDs | **0.09-0.67** (ground AE), 0.80-0.97 (tag-metered) | same | same |
+| ... best available | 0.99-1.00 (the tag carries it) | **0.04-0.97** | 0.99-1.00 |
+| **20 cm tag + LEDs on black: best available** | **1.00 / 0.010-0.017 / 0.04-0.19** | **1.00 / 0.03-0.06 / 0.07-0.23** | **1.00 / 0.02-0.05 / 0.04-0.56** |
+
+- **LEDs in the quiet zone defeat the purpose.** Under ground-metered exposure the white paper clips
+  (0.85 against the ground's 0.08-0.25). An LED on a clipped pixel adds nothing to the ON−OFF
+  difference. Even with tag-metered exposure, the LEDs on paper reach only 0.80-0.97. So the LEDs
+  are weakest exactly when the tag is glinting.
+- **20 cm tag + LEDs on black is the hybrid to build.** One feature always survives: 1.00 in every
+  cell. The 20 cm tag still decodes to about 9 m (2 px per cell; Section 4.4). Lit LEDs beside it
+  did not stop the tag being found in the ON frame (0.96-1.00 against 0.97-1.00 in the OFF frame).
+- **A joint 9-point fit (tag corners + LEDs) is no better than the tag alone.** The saturated LED
+  centroids are noisier than the tag's line-fit corners. Use the tag when it is found, otherwise
+  the LEDs.
+- **Below about 4.5 m, take yaw from the PnP rotation** (0.02-0.23° p95 here). Close up, IPPE's
+  tilt ambiguity is resolved. The 2-D similarity yaw has a floor of about 0.6-1.1° from tilt and
+  off-axis viewing.
+- **Accuracy is not where passive features help.** At 1, 2 and 3 m the calibrated system budget is
+  0.87, 1.74 and 2.6 cm (2σ). The LEDs alone are at 0.03-0.08 cm. The tag adds availability (a
+  second, independent feature) and a better yaw, not lateral accuracy.
+
+### 11.6 Compute (unfiltered, gated)
+
+Measured on this PC, one thread per sequence, with 6 sequences running at once (so slower than the
+idle numbers of Section 7). The figures include evaluating four K values each frame.
+
+| Glints | Gated pipeline, ms per 1280x800 frame | Old pair detector |
+|---|---|---|
+| 30 | 49 | 57 |
+| 100 | 61 | 59 |
+| 300 | 70 | 60 |
+
+Most of the time goes to registration: a full-frame perspective warp plus phase correlation, twice
+per frame. Blob extraction in both signs and the per-event darkness check take most of the rest. On
+the Orin Nano (estimated 4-6x slower per core, Section 7), full-frame gating cannot run at 100 FPS.
+
+Plan:
+1. **Acquisition:** buffer about 10-15 consecutive frames (enough for 3 transitions plus a
+   labelling) and process them as fast as the CPU allows: about 0.3-0.6 s latency on 2-3 cores.
+2. **Tracking:** after lock, run the same pipeline in a window of about 160x160 px around the
+   constellation, roughly 1/40 of the pixels, at 100 FPS. The gyro predicts the window.
+3. The warp and the differencing map directly to VPI/CUDA if needed (not tested; no GPU work was
+   done).
+
+### 11.7 Bench test changes for the unfiltered design
+
+Same plan as Section 8, with these changes:
+- **No filter.**
+- **Five 660 nm deep-red LEDs** (horticulture-class, about 100-300 mW/sr at 350-700 mA, with a wide
+  beam, ≈ $10-20 for five) instead of the 940 nm ones.
+- **A lid** with a 20 cm tag36h11 printed in the centre and the LEDs outside it on matte black.
+- **Optionally a 660 nm 50 nm bandpass** (≈ $20-30) to measure the upgrade gain on the same day.
+- **Log the IMU gyro** alongside the video, or use the drone's flight log with a timestamp sync,
+  to test gyro-aided registration.
+
+Add one test: point the camera at sunlit water, foliage or a car park for 30 s with the
+constellation in view. That measures the real glint density and flicker statistics, which this
+study only assumed.
+
+**Pass criteria:**
+- gated detection ≥ 95% at 9.1 m;
+- 0 false constellations in 30 s of empty glinting scene;
+- ID ≥ 80% per 1.2 s;
+- first pose ≤ 150 ms;
+- at 1-3 m, at least one of tag or LEDs detected in every frame with the sun glinting on the tag.
+
+### 11.8 Limits of this update
+
+- **The glint model is an assumption:** the mix, the densities and the flicker statistics. Real
+  water sparkle may switch faster or slower than q ∈ [0.2, 0.8]. Very regular flicker near 25 Hz
+  could mimic the code's timing better than the geometric model allows. A glint sequence from the
+  bench test should replace it.
+- **The gyro is assumed:** 0.02° per frame, timestamps aligned within the frame. The camera-IMU time
+  offset of Section 6 has to be calibrated first.
+- **Sample sizes:**
+  - 24 sequences per gating condition (8 per ground): detection rates carry about ±0.05;
+  - zero false constellations in 2880 empty frames means fewer than 1 in 960 frames (95%);
+  - the hybrid used 25 trials per cell.
+- **Sequences are 1.2 s.** The ID rate is "within 1.2 s". Longer looks only improve it.
+- **Yaw p95 in the sequences is 1.0-1.7°,** higher than the 0.85° of single frames in the main
+  study. Sway accumulates over the sequence, so the camera-payload tilt grows and the similarity
+  fit's floor rises. Yaw still meets ±2° (system 95% about 1.6°). Correcting with the IMU attitude,
+  or using the PnP yaw below 4.5 m, would lower it.
+- **The renderer had an edge-case bug** (NaN when an LED fell outside the image). It was fixed in
+  this update. It raised an error rather than corrupting results, and no earlier run hit it.
+
+**Reproduce this update:**
+
+```powershell
+cd %USERPROFILE%\projects\dbvf_marker_compare
+.venv\Scripts\python -m experiments.unfiltered --seqs 8 --procs 6               # ~45 min
+.venv\Scripts\python -m experiments.unfiltered --seqs 8 --procs 6 --set filter  # ~8 min
+.venv\Scripts\python -m experiments.hybrid --trials 25 --procs 6                # ~6 min
+.venv\Scripts\python -m experiments.analyze_unfiltered                          # figs/fig7-10, results/tables_unfiltered.md
+```
