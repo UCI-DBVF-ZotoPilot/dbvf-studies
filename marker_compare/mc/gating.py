@@ -43,7 +43,7 @@ STALE_FRAMES = 10     # no event for longer than the longest run (8 frames) + sl
 DROP_FRAMES = 40
 
 
-def frame_events(new, old, H_gyro=None, k_sigma=6.0, max_area=400, rule="dark", src_px=2.0):
+def frame_events(new, old, H_gyro=None, k_sigma=6.0, max_area=400, rule="dark", src_px=2.0, out=None):
     """Registered difference of two frames.
 
     Registration: warp the old frame by the gyro's rotation H_gyro (if given), then remove the
@@ -59,11 +59,17 @@ def frame_events(new, old, H_gyro=None, k_sigma=6.0, max_area=400, rule="dark", 
     old_g = old if H_gyro is None else cv2.warpPerspective(old, Hg, (W, Hh), flags=cv2.INTER_LINEAR,
                                                            borderMode=cv2.BORDER_REPLICATE)
     dx, dy = detect.register_shift(new, old_g)
+    if H_gyro is not None and np.hypot(dx, dy) > 3.0:
+        # with a gyro the true residual is a fraction of a pixel; a large 'shift' means phase
+        # correlation locked onto the blinking sources themselves (a dark, low-texture frame)
+        dx = dy = 0.0
     H = np.array([[1, 0, dx], [0, 1, dy], [0, 0, 1.0]]) @ Hg
     old_r = cv2.warpPerspective(old, H, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     d = new.astype(np.int16) - old_r.astype(np.int16)
     sub = d[::4, ::4]
     thr = k_sigma * (1.4826 * np.median(np.abs(sub - np.median(sub))) + 0.5)
+    if out is not None:            # let callers measure on the registered difference (Section 13)
+        out["d"], out["thr"] = d, thr
     Hinv = np.linalg.inv(H)
     ev = []
     for sign, img, a, b in ((1, d, new, old_r), (-1, -d, old_r, new)):
@@ -130,15 +136,23 @@ class Track:
 class Gater:
     """Feeds frames one at a time; keeps tracks; returns gated candidates per frame."""
 
-    def __init__(self, max_area=400, rule="dark", src_px=2.0, known_phase=False):
+    def __init__(self, max_area=400, rule="dark", src_px=2.0, known_phase=False, assoc_px=ASSOC_PX,
+                 ignore_weak=0.0):
         self.tracks = []
         self.prev = None
         self.k = 0
         # known_phase: the observer drives the light (an illuminator on the drone), so it knows
         # in which frames the light switched and in which direction (push(..., expect=+1/-1/0)).
         self.known_phase, self.n_switch = known_phase, 0
+        self.last = {}             # last registered difference image and its threshold
         self.max_area = max_area   # largest blob accepted (px): extended retro patches at 1 m need more
         self.rule, self.src_px = rule, src_px
+        # association / suppression radius: ASSOC_PX for separate sources; a cluster of sources
+        # sharing one code and blurred together (the 50 mm beacon at altitude) needs its own size
+        self.assoc = assoc_px
+        # with a large radius, weak events (a glint or noise beside the cluster) can land on the
+        # cluster's track; ignore events weaker than this fraction of the track's last event
+        self.ignore_weak = ignore_weak
 
     def push(self, frame, H_gyro=None, expect=0):
         """H_gyro: 3x3 map of image points from the previous frame to this one, from the gyro
@@ -147,7 +161,8 @@ class Gater:
         if self.prev is None:
             self.prev = frame
             return []
-        H, ev = frame_events(frame, self.prev, H_gyro, max_area=self.max_area, rule=self.rule, src_px=self.src_px)
+        H, ev = frame_events(frame, self.prev, H_gyro, max_area=self.max_area, rule=self.rule, src_px=self.src_px,
+                             out=self.last)
         self.prev = frame
         for tr in self.tracks:
             p = H @ np.array([tr.xy[0], tr.xy[1], 1.0])
@@ -169,16 +184,18 @@ class Gater:
         # around a saturated LED, and the second blob of a drifting glint (+ and - side by side).
         for e in sorted(ev, key=lambda e: -e[2]):
             x, y = e[0], e[1]
-            if any(np.hypot(x - u, y - v) < ASSOC_PX for u, v in kept):
+            if any(np.hypot(x - u, y - v) < self.assoc for u, v in kept):
                 continue
             kept.append((x, y))
-            best, bd = None, ASSOC_PX
+            best, bd = None, self.assoc
             for tr in self.tracks:
                 if tr.last == k:
                     continue
                 dd = np.hypot(tr.xy[0] - x, tr.xy[1] - y)
                 if dd < bd:
                     best, bd = tr, dd
+            if best is not None and self.ignore_weak and e[2] < self.ignore_weak * best.flux:
+                continue
             if best is None:
                 best = Track(e, k)
                 best.sw = self.n_switch

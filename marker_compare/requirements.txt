@@ -3,4 +3,6 @@ scipy
 opencv-python
 av
 matplotlib
+pandas
+tabulate
 pupil-apriltags

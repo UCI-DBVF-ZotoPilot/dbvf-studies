@@ -45,7 +45,19 @@ def bandpass(center, fwhm=50.0, peak=0.9):
     return np.where(np.abs(lam - center) <= fwhm / 2, peak, 0.0)
 
 
-FILTERS = {"none": np.ones_like(lam), "bp660": bandpass(660), "bp940": bandpass(940)}
+FILTERS = {"none": np.ones_like(lam), "bp660": bandpass(660), "bp940": bandpass(940),
+           "bp660_30": bandpass(660, 30)}   # 660/30 nm disc of the beacon PCB design (Section 13)
+QE_BASE = QE.copy()
+
+
+def set_visible_qe(qe660):
+    """Scale the (unpublished, ASSUMED) visible part of the OV9281 QE so that QE(660 nm) = qe660.
+    Below 700 nm the curve is scaled; above 750 nm it is unchanged; linear blend in between.
+    Changes this module's QE for every function here (per process)."""
+    global QE
+    s = qe660 / float(np.interp(660, lam, QE_BASE))
+    w = np.clip((750 - lam) / 50, 0, 1)                    # 1 below 700 nm, 0 above 750 nm
+    QE = QE_BASE * (1 + (s - 1) * w)
 
 
 def ground_signal(ground, filt="none"):

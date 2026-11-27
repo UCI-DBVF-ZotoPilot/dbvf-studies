@@ -1,5 +1,14 @@
 # LED constellation vs AprilTag for nadir payload pose (OV9281, 3-12 m, daylight)
 
+> **Summary (added 2026-11-27).** All modelled, no bench data. An LED constellation beats AprilTags on
+> robustness (sun glint on a tag gives 0%). With an unfiltered camera: 660 nm LEDs at ≥ 50 mW/sr and
+> K = 3 code gating hold 0.97-1.00 detection among glints with 0 wrong IDs (§11). Retro tape lit from
+> the drone works 1-12 m with ~10 W of 850 nm light, diamond-grade tape and 4 cm patches; a tag in the
+> payload's end face gives ~1° yaw; markerless fitting cannot see yaw on an upright cylinder (§12).
+> Accuracy is limited by the system budget (EKF attitude, mount), ~8 cm 2σ at 9.1 m (§5-6).
+> Section 13 (the 50 mm PCB beacon render test) is work in progress: code and tables exist in
+> `marker_compare/`, the write-up does not. Code paths: run from `marker_compare/`.
+
 Synthetic-first study, 2026-11-18; extended 2026-11-19 for an unfiltered camera (Section 11) and for
 passive, unpowered payloads (Section 12). Everything here comes from a physically based simulation (radiometry,
 optics, sensor noise, MJPEG, camera sway, real background plates). No flight or bench data yet.
@@ -378,8 +387,8 @@ All LEDs blink together; the code word carries the payload ID.
 
 ## 4. Results
 
-The full tables, every option x altitude x factor, are in [results/tables.md](results/tables.md).
-Raw per-trial rows are in `results/*.csv`. Options compared:
+The full tables, every option x altitude x factor, are in [results/tables.md](../marker_compare/results/tables.md).
+Raw per-trial rows are in `marker_compare/results/*.csv`. Options compared:
 
 - **A (LED):** 940 nm + 940 bandpass at 200 and 5 mW/sr (ON−OFF difference); 940 nm + filter with a
   single-frame threshold; 660 nm + 660 bandpass at 200 mW/sr; red 630 nm with no filter at 200 and
@@ -389,7 +398,7 @@ Raw per-trial rows are in `results/*.csv`. Options compared:
 
 ### 4.1 Detection rate
 
-![detection vs altitude](figs/fig1_detection_vs_altitude.png)
+![detection vs altitude](../marker_compare/figs/fig1_detection_vs_altitude.png)
 
 | Option | grass | concrete | asphalt | real clip | (9.1-12 m only) |
 |---|---|---|---|---|---|
@@ -413,7 +422,7 @@ Raw per-trial rows are in `results/*.csv`. Options compared:
 
 ### 4.2 Lateral, height and yaw error
 
-![errors vs altitude](figs/fig2_errors_vs_altitude.png)
+![errors vs altitude](../marker_compare/figs/fig2_errors_vs_altitude.png)
 
 p95 errors over the detected trials (all grounds pooled):
 
@@ -436,7 +445,7 @@ p95 errors over the detected trials (all grounds pooled):
 | LED 940 + filter, 200 mW/sr | 0.11 | 1.83 | 2.88 | 2.77 |
 | tag36h11 (pupil) | 0.13 | 0.39 | 2.67 | 3.47 |
 
-![height error](figs/fig3_height_error.png)
+![height error](../marker_compare/figs/fig3_height_error.png)
 
 What the numbers mean:
 
@@ -455,7 +464,7 @@ What the numbers mean:
 
 ### 4.3 Stress at 9.1 m (one factor at a time; grass, concrete and asphalt pooled)
 
-![stress](figs/fig4_stress_9m.png)
+![stress](../marker_compare/figs/fig4_stress_9m.png)
 
 | Factor | LED 940 + filter | LED red, no filter | tag36h11 | tag16h5 |
 |---|---|---|---|---|
@@ -483,7 +492,7 @@ What the numbers mean:
 
 ### 4.4 Tag size
 
-![tag size](figs/fig5_tag_size.png)
+![tag size](../marker_compare/figs/fig5_tag_size.png)
 
 Detection needs **at least 2.0 px per cell** (tag36h11) or 2.2 px (tag25h9, tag16h5). With the cell
 equal to size / (bits + 4) and pixels per metre equal to fx / h:
@@ -499,7 +508,7 @@ is smaller but gives false IDs, and tag25h9 gains nothing.
 
 ### 4.5 Averaging N frames
 
-![averaging](figs/fig6_averaging.png)
+![averaging](../marker_compare/figs/fig6_averaging.png)
 
 **Averaging a static payload over 5-25 frames does not help** (lateral 0.15 → 0.12 cm for the LED;
 yaw changes are sampling noise between pose sets). Per-frame noise is already small. What remains is
@@ -701,7 +710,7 @@ reconsider: the sweeps say the tag with tag-metered exposure is the fallback.
 ## 10. Reproduce
 
 ```powershell
-cd %USERPROFILE%\projects\dbvf_marker_compare
+cd dbvf_studies\marker_compare
 .venv\Scripts\python -I experiments\extract_backgrounds.py   # real background plates -> %TEMP%\marker-work\bg
 .venv\Scripts\python -m experiments.sweep main stress size false avg --trials 20 --procs 6
 .venv\Scripts\python -m experiments.blink --seqs 3 --procs 6
@@ -754,7 +763,7 @@ New code:
 - [experiments/hybrid.py](experiments/hybrid.py): 1-3 m;
 - [experiments/analyze_unfiltered.py](experiments/analyze_unfiltered.py).
 
-All tables are in [results/tables_unfiltered.md](results/tables_unfiltered.md). Nothing here used
+All tables are in [results/tables_unfiltered.md](../marker_compare/results/tables_unfiltered.md). Nothing here used
 the GPU. The system crash and WHEA logs were checked first: no new events since the known
 2026-11-18 crashes.
 
@@ -851,7 +860,7 @@ that, and lost the ID.
 concrete and asphalt), plus 24 empty sequences (2880 frames). "Detected" = share of LED transitions
 with a correct pose after the first one (bearing within 5 cm, yaw within 10°).
 
-![gating](figs/fig7_gating.png)
+![gating](../marker_compare/figs/fig7_gating.png)
 
 | Glints | Detector | Detected | First pose, median ms | ID in 1.2 s | False constellations per empty frame |
 |---|---|---|---|---|---|
@@ -891,7 +900,7 @@ with a correct pose after the first one (bearing within 5 cm, yaw within 10°).
 
 Gated with K = 3, 200 mW/sr, 30 glints. 8 sequences per ground and altitude.
 
-![wavelength](figs/fig8_wavelength.png)
+![wavelength](../marker_compare/figs/fig8_wavelength.png)
 
 | LED | 6 m: detected / ID | 9.1 m: detected / ID | 12 m: detected / ID | Lateral p95 6 / 9.1 / 12 m (cm) | Yaw p95 (deg) |
 |---|---|---|---|---|---|
@@ -947,7 +956,7 @@ with or without it.
 
 9.1 m, K = 3, 30 glints, 8 sequences per ground.
 
-![power](figs/fig9_power.png)
+![power](../marker_compare/figs/fig9_power.png)
 
 | mW/sr | 630 nm: detected (worst ground) / ID (worst) | 660 nm: detected (worst ground) / ID (worst) |
 |---|---|---|
@@ -984,7 +993,7 @@ Exposure:
 
 Failure modes: a sun glint on a glossy tag, and 4 px of motion blur.
 
-![hybrid](figs/fig10_hybrid.png)
+![hybrid](../marker_compare/figs/fig10_hybrid.png)
 
 *"LEDs alone" (blue) sits at 1.00 throughout, hidden under the orange line.*
 
@@ -1081,7 +1090,7 @@ study only assumed.
 **Reproduce this update:**
 
 ```powershell
-cd %USERPROFILE%\projects\dbvf_marker_compare
+cd dbvf_studies\marker_compare
 .venv\Scripts\python -m experiments.unfiltered --seqs 8 --procs 6               # ~45 min
 .venv\Scripts\python -m experiments.unfiltered --seqs 8 --procs 6 --set filter  # ~8 min
 .venv\Scripts\python -m experiments.hybrid --trials 25 --procs 6                # ~6 min
@@ -1106,7 +1115,7 @@ New code:
 - [experiments/cadmodel.py](experiments/cadmodel.py);
 - [experiments/analyze_passive.py](experiments/analyze_passive.py).
 
-All tables are in [results/tables_passive.md](results/tables_passive.md). CPU only. Crash and WHEA
+All tables are in [results/tables_passive.md](../marker_compare/results/tables_passive.md). CPU only. Crash and WHEA
 logs were checked first: none since the 2026-11-19 restart.
 
 **Answer to "is retroreflective tape the way to go?"** It is the strongest passive option above
@@ -1186,7 +1195,7 @@ grass texture and residual misregistration.
 
 **Results**, 6 sequences of 1.2 s per ground and cell, "detected" = after lock:
 
-![retro](figs/fig11_retro.png)
+![retro](../marker_compare/figs/fig11_retro.png)
 
 | Configuration (diamond grade, 4 cm, 850 nm, ±30°, 10 W unless stated) | Detected (grass / concrete / asphalt) | Lateral p95 | Yaw p95 |
 |---|---|---|---|
@@ -1297,7 +1306,7 @@ Payload: a cylinder of diameter D 20-40 cm and length 45 cm, rendered by ray cas
 cell has 20 single frames per ground (grass, concrete, asphalt), with 10 glints and exposure metered
 on the tag's light colour.
 
-![cadtag](figs/fig12_cadtag.png)
+![cadtag](../marker_compare/figs/fig12_cadtag.png)
 
 | Placement (tag36h11) | 1 m | 3 m | 6 m | 9.1 m | 12 m | Lateral p95 (≤ 3 m / ≥ 9 m) | Yaw p95 (≤ 3 m / ≥ 9 m) |
 |---|---|---|---|---|---|---|---|
@@ -1366,7 +1375,7 @@ image patch by normalised cross-correlation, which uses silhouette, edges and sh
   at 1 m.
 - **Sample:** 12 trials per cell, D 30 cm, L 45 cm.
 
-![cadmodel](figs/fig13_cadmodel.png)
+![cadmodel](../marker_compare/figs/fig13_cadmodel.png)
 
 Share of gross yaw errors (> 20°, a flip or an ambiguity) / p95 of the rest:
 
@@ -1425,7 +1434,7 @@ A learned method could do better. A separate session is surveying those.
 **Reproduce this update:**
 
 ```powershell
-cd %USERPROFILE%\projects\dbvf_marker_compare
+cd dbvf_studies\marker_compare
 .venv\Scripts\python -m experiments.retro --seqs 6 --procs 5        # ~30 min
 .venv\Scripts\python -m experiments.retro --set codebook            # layouts + stray retroreflectors
 .venv\Scripts\python -m experiments.cadtag --trials 20 --procs 5    # ~3 min

@@ -19,7 +19,7 @@ for h in (3.0, 9.144):
         truth = cv2.projectPoints(P, cv2.Rodrigues(R)[0], t, cam.K, None)[0].reshape(4, 2)
         for be in ("pupil", "aruco"):
             dets = detect.TagDetector(fam, be)(img)
-            for i, c, ham in dets:
+            for i, c, ham, _margin in dets:   # TagDetector also returns the decision margin
                 sol = detect.solve_ippe(P, c, cam.K)
                 print(h, fam, be, i, "corner err px", np.abs(c - truth).max().round(2),
                       "pose err", np.round(detect.pose_errors(sol[0], sol[1], R, t), 4))

@@ -1,3 +1,11 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+# Caches and clips stay outside git (background plates and frame caches live in %TEMP%\marker-work)
+*.npy
+*.npz
+*.mp4
+*.avi
+*.mov
+work/
