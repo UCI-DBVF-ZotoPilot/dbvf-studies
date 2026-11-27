@@ -10,6 +10,35 @@ detector → **pose** → MAVLink → ArduPilot). The project overview, repo map
 `dbvf-beacon`: [docs/overview.md](https://github.com/TEAM_ORG/dbvf-beacon/blob/main/docs/overview.md).
 **Everything here is modelled**, except where a report says it used real footage.
 
+## How the study evolved
+
+1. **LEDs vs printed tags (2026-11-18).** It started by assuming a 940 nm filter on the camera.
+   Blinking LEDs won on robustness: one sun glint on a printed tag drops it to 0%, while the
+   filtered LEDs held 92-100% on every ground. ([report §1b-10](docs/marker_compare_report.md))
+2. **Then the camera had to stay unfiltered (2026-11-19).** Without a filter, sun glints look like
+   LEDs, so the detector gained **code gating**: a spot is trusted only after three blink steps in
+   a row match the beacon's code. The LED colour mattered little, so we picked 660 nm red, which
+   keeps a matching filter as a later option. ([§11](docs/marker_compare_report.md))
+3. **What if the payload has no power? (2026-11-19).** Passive options were tested next:
+   retroreflective tape lit from the drone, a tag built into the payload's CAD, and fitting the
+   payload's 3-D shape with no marker. ([§12](docs/marker_compare_report.md))
+4. **Yaw on a cylinder (2026-11-19).** A literature study asked how to get the payload's heading
+   from its known shape, and why a plain upright cylinder can't give one.
+   ([pose research](docs/pose_research_report.md))
+5. **The compact 50 mm PCB beacon (2026-11-20, in progress).** An image-level test of the beacon
+   board from `dbvf-beacon`'s hardware design: code, figures 14-17 and tables exist, the write-up
+   does not yet. `led_optics/` is an early optics bench for the same board.
+
+## What we concluded (all modelled)
+
+| Question | Answer | Where |
+|---|---|---|
+| LEDs or a printed tag? | LEDs: 97-100% detection at 30 ft in full sun with glints; tags fail on glare (0%) and blur | §1, §4, §11 |
+| Unfiltered camera? | Works with 660 nm LEDs at ≥ 50 mW/sr each and **K = 3** code gating: 0.97-1.00 detection, 0 wrong IDs; K = 2 fails dense glints (~0.47) | §11 |
+| How precise? | Vision alone: < 1 cm lateral. The whole system (drone tilt error, camera mount): ~8 cm at 9 m, ±2 cm only below ~2.3 m. Calibration matters more than the marker. | §5-6 |
+| Unpowered payload? | Diamond-grade retro tape, 4 cm patches, ~10 W of 850 nm light on the drone: 0.95-1.00 at 1-12 m. Fails with the sun almost directly behind the drone | §12 |
+| Heading (yaw) without LEDs? | A flat two-tone tag in the payload's end face: ~1° yaw. Markerless shape fitting is not reliable for ±2° | §12, pose research |
+
 ## Quick start
 
 Each study has its own virtual environment (different Python and dependencies).
