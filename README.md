@@ -7,7 +7,7 @@ CAD fitting. Alongside it sit an LED optics bench and a literature report on 6-D
 
 **Where it fits:** these studies set the design of the beacon and the pose step (beacon → camera →
 detector → **pose** → MAVLink → ArduPilot). The project overview, repo map and decisions are in
-`dbvf-beacon`: [docs/overview.md](https://github.com/TEAM_ORG/dbvf-beacon/blob/main/docs/overview.md).
+`dbvf-beacon`: [docs/overview.md](https://github.com/UCI-DBVF-ZotoPilot/dbvf-beacon/blob/main/docs/overview.md).
 **Everything here is modelled**, except where a report says it used real footage.
 
 ## How the study evolved
