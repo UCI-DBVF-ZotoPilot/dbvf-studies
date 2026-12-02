@@ -1,6 +1,6 @@
 """Daylight radiometry for a nadir camera: LED contrast and exposure time per configuration.
 
-Spectra are copied from dbvf_beacon_detect/experiments/link_budget.py (coarse, textbook-shape
+Spectra are copied from dbvf-beacon detector/experiments/link_budget.py (coarse, textbook-shape
 curves; ratios good to about +/-2x, absolute values order-of-magnitude).
 
 Contrast C = (LED signal in its brightest pixel) / (sunlit ground signal in one pixel)

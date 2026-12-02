@@ -20,7 +20,7 @@ from scipy.special import erf
 from . import scene
 
 # Nominal LED positions (A-E), template v0.2.1. Canonical copy: dbvf-beacon
-# docs/hardware/beacon_layout_v0.2.json (mm there, metres here). Keep the two in step.
+# device/hardware/beacon_layout_v0.2.json (mm there, metres here). Keep the two in step.
 P_NOM = np.array([[19.0, 19.3, 0.0], [-19.9, 12.0, 0.0], [-22.6, -17.9, 0.0], [21.3, -15.3, 0.0],
                   [-2.6, 20.5, 15.0]]) / 1000.0
 NAMES = "ABCDE"

@@ -757,11 +757,11 @@ questions for that case:
 4. whether passive features help on the final approach.
 
 New code:
-- [mc/gating.py](mc/gating.py): events, tracks, code gating, ID from tracks;
+- [mc/gating.py](../marker_compare/mc/gating.py): events, tracks, code gating, ID from tracks;
 - `scene.GlintField`: three kinds of glint;
-- [experiments/unfiltered.py](experiments/unfiltered.py): 1.2 s sequences;
-- [experiments/hybrid.py](experiments/hybrid.py): 1-3 m;
-- [experiments/analyze_unfiltered.py](experiments/analyze_unfiltered.py).
+- [experiments/unfiltered.py](../marker_compare/experiments/unfiltered.py): 1.2 s sequences;
+- [experiments/hybrid.py](../marker_compare/experiments/hybrid.py): 1-3 m;
+- [experiments/analyze_unfiltered.py](../marker_compare/experiments/analyze_unfiltered.py).
 
 All tables are in [results/tables_unfiltered.md](../marker_compare/results/tables_unfiltered.md). Nothing here used
 the GPU. The system crash and WHEA logs were checked first: no new events since the known
@@ -1108,12 +1108,12 @@ Three options:
 - **12.3** markerless model fitting.
 
 New code:
-- [mc/retro.py](mc/retro.py): R_A model, radiometry, eye safety, layout codebook;
-- [experiments/retro.py](experiments/retro.py);
-- [mc/cylinder.py](mc/cylinder.py): ray-cast cylinder renderer;
-- [experiments/cadtag.py](experiments/cadtag.py);
-- [experiments/cadmodel.py](experiments/cadmodel.py);
-- [experiments/analyze_passive.py](experiments/analyze_passive.py).
+- [mc/retro.py](../marker_compare/mc/retro.py): R_A model, radiometry, eye safety, layout codebook;
+- [experiments/retro.py](../marker_compare/experiments/retro.py);
+- [mc/cylinder.py](../marker_compare/mc/cylinder.py): ray-cast cylinder renderer;
+- [experiments/cadtag.py](../marker_compare/experiments/cadtag.py);
+- [experiments/cadmodel.py](../marker_compare/experiments/cadmodel.py);
+- [experiments/analyze_passive.py](../marker_compare/experiments/analyze_passive.py).
 
 All tables are in [results/tables_passive.md](../marker_compare/results/tables_passive.md). CPU only. Crash and WHEA
 logs were checked first: none since the 2026-11-19 restart.
@@ -1302,7 +1302,7 @@ are greedy lower bounds. Blink codes are not needed, and the ID is available fro
 ### 12.2 AprilTag built into the payload's CAD
 
 Payload: a cylinder of diameter D 20-40 cm and length 45 cm, rendered by ray casting
-([mc/cylinder.py](mc/cylinder.py): curved side, end caps, box features, sun-and-sky shading). Each
+([mc/cylinder.py](../marker_compare/mc/cylinder.py): curved side, end caps, box features, sun-and-sky shading). Each
 cell has 20 single frames per ground (grass, concrete, asphalt), with 10 glints and exposure metered
 on the tag's light colour.
 

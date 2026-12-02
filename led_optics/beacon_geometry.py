@@ -12,7 +12,7 @@ from scipy.spatial.transform import Rotation
 
 FACING_LIMIT_DEG = 89.0
 # Template v0.2.1 layout, millimetres from board centre. Canonical copy: dbvf-beacon
-# docs/hardware/beacon_layout_v0.2.json. Keep the two in step.
+# device/hardware/beacon_layout_v0.2.json. Keep the two in step.
 LED_NAMES = ("A", "B", "C", "D", "E")
 LED_XYZ_MM = np.array([
     [19.0, 19.3, 0.0],
