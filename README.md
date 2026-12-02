@@ -1,9 +1,9 @@
 # dbvf-studies: simulation studies and research for payload localization
 
-These studies chose the beacon before any hardware existed. A physically based simulator (sun,
-real ground plates, optics, sensor noise, MJPEG, camera sway, glints) compares an LED
-constellation, AprilTags, retroreflective tape, a tag built into the payload's CAD, and markerless
-CAD fitting. Alongside it sit an LED optics bench and a literature report on 6-DoF pose.
+These studies chose the beacon before any hardware existed. The marker comparison (LED
+constellation, AprilTags, retroreflective tape, a tag built into the payload's CAD, markerless CAD
+fitting) is kept as a frozen report with its results. New simulation work uses `led_sim/`, a plain
+Mitsuba render with standard OpenCV/pandas processing. A literature report covers 6-DoF pose.
 
 ## Purpose of this work 
 These studies set the design of the beacon and the pose step (beacon -> camera -> 
@@ -28,8 +28,11 @@ detector -> **pose (this)** → MAVLink → ArduPilot). Project overview and dec
    from its known shape, and why a plain upright cylinder can't give one.
    ([pose research](docs/pose_research_report.md))
 5. **The compact 50 mm PCB beacon (2026-11-20, in progress).** An image-level test of the beacon
-   board from [↗ dbvf-beacon: device/hardware](https://github.com/UCI-DBVF-ZotoPilot/dbvf-beacon/tree/main/device/hardware): code, figures 14-17 and tables exist, the write-up
-   does not yet. `led_optics/` is an early optics bench for the same board.
+   board from [↗ dbvf-beacon: device/hardware](https://github.com/UCI-DBVF-ZotoPilot/dbvf-beacon/tree/main/device/hardware): figures 14-17 and tables exist, the write-up
+   does not.
+6. **A standard toolchain (2026-12-01).** The custom simulator was replaced by `led_sim/`: Mitsuba
+   renders the board on sunlit ground through the OV9281's lens; OpenCV finds the dots and solves
+   the pose. The old simulator is in commit [0b784ff](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/tree/0b784ff).
 
 ## What we concluded (all modelled)
 
@@ -43,38 +46,26 @@ detector -> **pose (this)** → MAVLink → ArduPilot). Project overview and dec
 
 ## Quick start
 
-Each study has its own virtual environment (different Python and dependencies).
-
 ```powershell
-# Marker comparison: Python 3.11 (pupil-apriltags had no 3.14 wheel when this was set up)
-cd marker_compare
-py -3.11 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m experiments.smoke                  # quick end-to-end check
-.\.venv\Scripts\python -m experiments.diagram_beacon         # redraws figs/fig16-17
-```
-
-Full sweeps take minutes to hours and need background plates (`experiments/extract_backgrounds.py`,
-cached in `%TEMP%\marker-work`). Every command is in the report's *Reproduce* sections.
-
-```powershell
-# LED optics bench (Python 3.14, Mitsuba 3)
-cd led_optics
+cd led_sim
 py -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python one_led_bench.py --preview results\one-led-preview.png
-.\.venv\Scripts\python beacon_geometry.py
+.\.venv\Scripts\python simulate.py                     # ~1 min on a CPU; writes results\led_sim.csv
+.\.venv\Scripts\python simulate.py --led-mw-sr 5 --heights 9,3
 ```
+
+Per height it prints: blobs found, peak counts, contrast against the ground, centroid error, and
+(once all five dots are separate) the PnP position error. Defaults: 50 mW/sr LEDs, ground at 30% of
+full scale, 2 DN read noise.
 
 ## Layout
 
 ```
-marker_compare/
-  mc/              simulator: camera, scene radiometry, markers, detector, code gating, retro tape, cylinder, PCB beacon
-  experiments/     one script per study (sweep, blink, unfiltered, hybrid, retro, cadtag, cadmodel, beacon, ...)
-  results/         per-trial CSVs and markdown tables (small, committed)
-  figs/            report figures
-led_optics/        bare LED vs recessed opening (Mitsuba); beacon pose generator for synthetic fixtures
+led_sim/
+  scene.py         Mitsuba scene: ground, sun, 50 mm board with 5 LEDs, OV9281 thin-lens camera
+  simulate.py      render, sensor model, blob detection and PnP (OpenCV), table (pandas)
+  results/         led_sim.csv from the default run
+marker_compare/    frozen record of the marker comparison: results/ (CSVs, tables) and figs/
 docs/
   marker_compare_report.md            the full study (sections 1-12), with a summary at the top
   marker_compare_presentation_brief.md  the short version, for slides
@@ -87,5 +78,5 @@ Nothing here is bench-tested; assumed values are flagged ASSUMED in the reports.
 ## Next steps
 
 1. Check the tape model against the real tape sample test (report §12 gives the predictions).
-2. Finish §13 (PCB beacon descent) and write it up.
-3. Calibrate the simulator against bench data from the real OV9281.
+2. Add retroreflective tape to `led_sim/scene.py` (a retroreflective BSDF and a light at the camera).
+3. Calibrate `led_sim` against bench data from the real OV9281.

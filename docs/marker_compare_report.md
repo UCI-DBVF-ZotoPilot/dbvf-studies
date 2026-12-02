@@ -6,8 +6,13 @@
 > the drone works 1-12 m with ~10 W of 850 nm light, diamond-grade tape and 4 cm patches; a tag in the
 > payload's end face gives ~1° yaw; markerless fitting cannot see yaw on an upright cylinder (§12).
 > Accuracy is limited by the system budget (EKF attitude, mount), ~8 cm 2σ at 9.1 m (§5-6).
-> Section 13 (the 50 mm PCB beacon render test) is work in progress: code and tables exist in
-> `marker_compare/`, the write-up does not. Code paths: run from `marker_compare/`.
+> Section 13 (the 50 mm PCB beacon render test) was never written up; its tables are in
+> `marker_compare/results/tables_beacon.md`.
+>
+> **This report is a frozen record (2026-12-01).** Its results and figures stay in `marker_compare/`.
+> The custom simulator that produced them was replaced by the plain Mitsuba pipeline in `led_sim/`.
+> The old code, and every *Reproduce* command below, are in commit
+> [0b784ff](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/tree/0b784ff/marker_compare).
 
 Synthetic-first study, 2026-11-18; extended 2026-11-19 for an unfiltered camera (Section 11) and for
 passive, unpowered payloads (Section 12). Everything here comes from a physically based simulation (radiometry,
@@ -757,11 +762,11 @@ questions for that case:
 4. whether passive features help on the final approach.
 
 New code:
-- [mc/gating.py](../marker_compare/mc/gating.py): events, tracks, code gating, ID from tracks;
+- [mc/gating.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/mc/gating.py): events, tracks, code gating, ID from tracks;
 - `scene.GlintField`: three kinds of glint;
-- [experiments/unfiltered.py](../marker_compare/experiments/unfiltered.py): 1.2 s sequences;
-- [experiments/hybrid.py](../marker_compare/experiments/hybrid.py): 1-3 m;
-- [experiments/analyze_unfiltered.py](../marker_compare/experiments/analyze_unfiltered.py).
+- [experiments/unfiltered.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/unfiltered.py): 1.2 s sequences;
+- [experiments/hybrid.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/hybrid.py): 1-3 m;
+- [experiments/analyze_unfiltered.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/analyze_unfiltered.py).
 
 All tables are in [results/tables_unfiltered.md](../marker_compare/results/tables_unfiltered.md). Nothing here used
 the GPU. The system crash and WHEA logs were checked first: no new events since the known
@@ -1108,12 +1113,12 @@ Three options:
 - **12.3** markerless model fitting.
 
 New code:
-- [mc/retro.py](../marker_compare/mc/retro.py): R_A model, radiometry, eye safety, layout codebook;
-- [experiments/retro.py](../marker_compare/experiments/retro.py);
-- [mc/cylinder.py](../marker_compare/mc/cylinder.py): ray-cast cylinder renderer;
-- [experiments/cadtag.py](../marker_compare/experiments/cadtag.py);
-- [experiments/cadmodel.py](../marker_compare/experiments/cadmodel.py);
-- [experiments/analyze_passive.py](../marker_compare/experiments/analyze_passive.py).
+- [mc/retro.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/mc/retro.py): R_A model, radiometry, eye safety, layout codebook;
+- [experiments/retro.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/retro.py);
+- [mc/cylinder.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/mc/cylinder.py): ray-cast cylinder renderer;
+- [experiments/cadtag.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/cadtag.py);
+- [experiments/cadmodel.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/cadmodel.py);
+- [experiments/analyze_passive.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/experiments/analyze_passive.py).
 
 All tables are in [results/tables_passive.md](../marker_compare/results/tables_passive.md). CPU only. Crash and WHEA
 logs were checked first: none since the 2026-11-19 restart.
@@ -1302,7 +1307,7 @@ are greedy lower bounds. Blink codes are not needed, and the ID is available fro
 ### 12.2 AprilTag built into the payload's CAD
 
 Payload: a cylinder of diameter D 20-40 cm and length 45 cm, rendered by ray casting
-([mc/cylinder.py](../marker_compare/mc/cylinder.py): curved side, end caps, box features, sun-and-sky shading). Each
+([mc/cylinder.py](https://github.com/UCI-DBVF-ZotoPilot/dbvf-studies/blob/0b784ff/marker_compare/mc/cylinder.py): curved side, end caps, box features, sun-and-sky shading). Each
 cell has 20 single frames per ground (grass, concrete, asphalt), with 10 glints and exposure metered
 on the tag's light colour.
 
